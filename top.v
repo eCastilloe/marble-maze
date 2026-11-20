@@ -1,8 +1,10 @@
 // top: Top-Level. Solo instancias y cables.
-// Etapa actual: partida de 2:30 min. Cada nivel tiene 3 diamantes; con los 3 se abre la
-// meta, que suma puntos y cambia de nivel. Los hoyos regresan la canica al inicio y
-// borran los diamantes del nivel. Al acabarse el tiempo se congela todo.
-// La última fila de la pantalla es la barra: nivel, diamantes, tiempo y estado de la meta.
+// Etapa actual: partida de 1:30 min con 6 laberintos. Cada nivel tiene 3 diamantes; con los
+// 3 se abre la meta, que suma puntos y cambia de nivel. Los hoyos regresan la canica al
+// inicio y borran los diamantes del nivel.
+// La última fila de la pantalla es la barra: score, diamantes, tiempo y estado de la meta.
+// Al acabarse el tiempo se congela todo y sale el resumen (score y niveles) sobre el
+// laberinto difuminado; KEY[1] empieza otra partida.
 // HEX5-3 = tiempo (M SS), HEX2-0 = score. Con SW[0] arriba los HEX muestran
 // depuración: DEVID (debe verse E5), X y Y del sensor.
 // LEDR = nivel de burbuja (parpadean todos al terminar el tiempo).
@@ -51,7 +53,8 @@ module top (
 
     // Partida
     wire       goal_hit, hole_hit, game_over;
-    wire [1:0] level;
+    wire [2:0] level;
+    wire [6:0] levels_done;
 
     // Diamantes
     wire [2:0] collected;
@@ -67,15 +70,27 @@ module top (
         blink_count <= blink_count + 1'b1;
     assign LEDR = game_over ? {10{blink_count[23]}} : bubble_leds;
 
-    // Tiempo y score en decimal para los displays
+    // Tiempo, score y niveles en decimal para los displays y la pantalla
     wire [3:0] time_min   = seconds_left / 60;
     wire [5:0] time_sec   = seconds_left % 60;
     wire [3:0] time_tens  = time_sec / 10;
     wire [3:0] time_units = time_sec % 10;
-    wire [3:0] score_h    = score / 100;
-    wire [3:0] score_t    = (score / 10) % 10;
-    wire [3:0] score_u    = score % 10;
+
+    // Score y niveles: se guardan en registros para que la división no alargue el camino
+    // hacia el video (cambian muy lento, un ciclo de retraso no importa)
+    reg [3:0] score_h, score_t, score_u;
+    reg [3:0] lvl_t, lvl_u;
+    always @(posedge MAX10_CLK1_50) begin
+        score_h <= score / 100;
+        score_t <= (score / 10) % 10;
+        score_u <= score % 10;
+        lvl_t   <= levels_done / 10;
+        lvl_u   <= levels_done % 10;
+    end
     wire [23:0] game_value = {time_min, time_tens, time_units, score_h, score_t, score_u};
+
+    // Letras de la pantalla (SCORE de la barra y resumen final)
+    wire text_on;
 
     vga_sync u_vga_sync (
         .clk        (MAX10_CLK1_50),
@@ -110,14 +125,28 @@ module top (
         .game_over  (game_over),
         .diamond_here (diamond_here),
         .goal_open  (all_collected),
-        .level      (level),
         .collected  (collected),
         .seconds_left (seconds_left),
+        .text_on    (text_on),
         .vga_r      (VGA_R),
         .vga_g      (VGA_G),
         .vga_b      (VGA_B),
         .vga_hs     (VGA_HS),
         .vga_vs     (VGA_VS)
+    );
+
+    text_layer u_text_layer (
+        .clk       (MAX10_CLK1_50),
+        .pixel_x   (pixel_x),
+        .pixel_y   (pixel_y),
+        .game_over (game_over),
+        .blink     (blink_count[24]),
+        .score_h   (score_h),
+        .score_t   (score_t),
+        .score_u   (score_u),
+        .lvl_t     (lvl_t),
+        .lvl_u     (lvl_u),
+        .text_on   (text_on)
     );
 
     adxl345_spi u_adxl345_spi (
@@ -153,6 +182,7 @@ module top (
         .level        (level),
         .seconds_left (seconds_left),
         .score        (score),
+        .levels_done  (levels_done),
         .game_over    (game_over)
     );
 
