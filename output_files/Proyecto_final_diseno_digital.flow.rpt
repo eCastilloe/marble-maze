@@ -1,5 +1,5 @@
 Flow report for Proyecto_final_diseno_digital
-Fri Nov 20 16:07:57 2026
+Fri Nov 20 16:15:07 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -41,21 +41,21 @@ on the Quartus Prime software download page.
 +--------------------------------------------------------------------------------------+
 ; Flow Summary                                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Flow Status                        ; Successful - Fri Nov 20 16:07:57 2026           ;
+; Flow Status                        ; Successful - Fri Nov 20 16:15:07 2026           ;
 ; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                      ; Proyecto_final_diseno_digital                   ;
 ; Top-level Entity Name              ; top                                             ;
 ; Family                             ; MAX 10                                          ;
 ; Device                             ; 10M50DAF484C7G                                  ;
 ; Timing Models                      ; Final                                           ;
-; Total logic elements               ; 1,444 / 49,760 ( 3 % )                          ;
-;     Total combinational functions  ; 1,369 / 49,760 ( 3 % )                          ;
-;     Dedicated logic registers      ; 367 / 49,760 ( < 1 % )                          ;
-; Total registers                    ; 367                                             ;
+; Total logic elements               ; 1,491 / 49,760 ( 3 % )                          ;
+;     Total combinational functions  ; 1,422 / 49,760 ( 3 % )                          ;
+;     Dedicated logic registers      ; 393 / 49,760 ( < 1 % )                          ;
+; Total registers                    ; 393                                             ;
 ; Total pins                         ; 89 / 360 ( 25 % )                               ;
 ; Total virtual pins                 ; 0                                               ;
 ; Total memory bits                  ; 0 / 1,677,312 ( 0 % )                           ;
-; Embedded Multiplier 9-bit elements ; 8 / 288 ( 3 % )                                 ;
+; Embedded Multiplier 9-bit elements ; 10 / 288 ( 3 % )                                ;
 ; Total PLLs                         ; 0 / 4 ( 0 % )                                   ;
 ; UFM blocks                         ; 0 / 1 ( 0 % )                                   ;
 ; ADC blocks                         ; 0 / 2 ( 0 % )                                   ;
@@ -67,7 +67,7 @@ on the Quartus Prime software download page.
 +-------------------+-------------------------------+
 ; Option            ; Setting                       ;
 +-------------------+-------------------------------+
-; Start date & time ; 11/20/2026 16:07:12           ;
+; Start date & time ; 11/20/2026 16:14:21           ;
 ; Main task         ; Compilation                   ;
 ; Revision Name     ; Proyecto_final_diseno_digital ;
 +-------------------+-------------------------------+
@@ -78,7 +78,7 @@ on the Quartus Prime software download page.
 +-------------------------------------+----------------------------------------+-------------------------------+-------------+-----------------------------------+
 ; Assignment Name                     ; Value                                  ; Default Value                 ; Entity Name ; Section Id                        ;
 +-------------------------------------+----------------------------------------+-------------------------------+-------------+-----------------------------------+
-; COMPILER_SIGNATURE_ID               ; 1097490872486.179521243236772          ; --                            ; --          ; --                                ;
+; COMPILER_SIGNATURE_ID               ; 1097490872486.179521286104228          ; --                            ; --          ; --                                ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --                            ; --          ; eda_board_design_timing           ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --                            ; --          ; eda_board_design_boundary_scan    ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --                            ; --          ; eda_board_design_signal_integrity ;
@@ -101,12 +101,12 @@ on the Quartus Prime software download page.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:15     ; 1.0                     ; 4864 MB             ; 00:00:26                           ;
-; Fitter               ; 00:00:15     ; 1.3                     ; 6313 MB             ; 00:00:24                           ;
+; Analysis & Synthesis ; 00:00:15     ; 1.0                     ; 4864 MB             ; 00:00:27                           ;
+; Fitter               ; 00:00:15     ; 1.4                     ; 6313 MB             ; 00:00:24                           ;
 ; Assembler            ; 00:00:04     ; 1.0                     ; 4830 MB             ; 00:00:03                           ;
-; Timing Analyzer      ; 00:00:05     ; 1.7                     ; 4975 MB             ; 00:00:06                           ;
+; Timing Analyzer      ; 00:00:04     ; 1.8                     ; 4975 MB             ; 00:00:06                           ;
 ; EDA Netlist Writer   ; 00:00:01     ; 1.0                     ; 4676 MB             ; 00:00:01                           ;
-; Total                ; 00:00:40     ; --                      ; --                  ; 00:01:00                           ;
+; Total                ; 00:00:39     ; --                      ; --                  ; 00:01:01                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

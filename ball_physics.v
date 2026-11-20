@@ -11,7 +11,7 @@ module ball_physics (
     input  wire              clk,
     input  wire              frame_tick,
     input  wire              respawn,
-	 input  wire        [1:0] level,
+	input  wire        [1:0] level,
     input  wire signed [9:0] tilt_x,
     input  wire signed [9:0] tilt_y,
     output wire        [4:0] query_tile_x,

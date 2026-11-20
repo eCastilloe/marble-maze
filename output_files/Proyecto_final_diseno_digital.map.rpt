@@ -1,5 +1,5 @@
 Analysis & Synthesis report for Proyecto_final_diseno_digital
-Fri Nov 20 16:07:26 2026
+Fri Nov 20 16:14:37 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -21,20 +21,22 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
  13. General Register Statistics
  14. Inverted Register Statistics
  15. Multiplexer Restructuring Statistics (Restructuring Performed)
- 16. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult0
- 17. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult1
- 18. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult3
- 19. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult2
- 20. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult5
- 21. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult4
- 22. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult7
- 23. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult6
- 24. lpm_mult Parameter Settings by Entity Instance
- 25. Port Connectivity Checks: "ball_physics:u_ball_physics"
- 26. Port Connectivity Checks: "debounce:u_debounce_key0"
- 27. Post-Synthesis Netlist Statistics for Top Partition
- 28. Elapsed Time Per Partition
- 29. Analysis & Synthesis Messages
+ 16. Parameter Settings for Inferred Entity Instance: ball_physics:u_ball_physics|lpm_mult:Mult0
+ 17. Parameter Settings for Inferred Entity Instance: ball_physics:u_ball_physics|lpm_mult:Mult1
+ 18. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult0
+ 19. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult1
+ 20. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult3
+ 21. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult2
+ 22. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult5
+ 23. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult4
+ 24. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult7
+ 25. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult6
+ 26. lpm_mult Parameter Settings by Entity Instance
+ 27. Port Connectivity Checks: "ball_physics:u_ball_physics"
+ 28. Port Connectivity Checks: "debounce:u_debounce_key0"
+ 29. Post-Synthesis Netlist Statistics for Top Partition
+ 30. Elapsed Time Per Partition
+ 31. Analysis & Synthesis Messages
 
 
 
@@ -61,19 +63,19 @@ on the Quartus Prime software download page.
 +--------------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Fri Nov 20 16:07:26 2026           ;
+; Analysis & Synthesis Status        ; Successful - Fri Nov 20 16:14:37 2026           ;
 ; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                      ; Proyecto_final_diseno_digital                   ;
 ; Top-level Entity Name              ; top                                             ;
 ; Family                             ; MAX 10                                          ;
-; Total logic elements               ; 1,474                                           ;
-;     Total combinational functions  ; 1,369                                           ;
-;     Dedicated logic registers      ; 367                                             ;
-; Total registers                    ; 367                                             ;
+; Total logic elements               ; 1,527                                           ;
+;     Total combinational functions  ; 1,422                                           ;
+;     Dedicated logic registers      ; 393                                             ;
+; Total registers                    ; 393                                             ;
 ; Total pins                         ; 89                                              ;
 ; Total virtual pins                 ; 0                                               ;
 ; Total memory bits                  ; 0                                               ;
-; Embedded Multiplier 9-bit elements ; 8                                               ;
+; Embedded Multiplier 9-bit elements ; 10                                              ;
 ; Total PLLs                         ; 0                                               ;
 ; UFM blocks                         ; 0                                               ;
 ; ADC blocks                         ; 0                                               ;
@@ -220,65 +222,69 @@ on the Quartus Prime software download page.
 +---------------------------------------------+---------------------+
 ; Resource                                    ; Usage               ;
 +---------------------------------------------+---------------------+
-; Estimated Total logic elements              ; 1,474               ;
+; Estimated Total logic elements              ; 1,527               ;
 ;                                             ;                     ;
-; Total combinational functions               ; 1369                ;
+; Total combinational functions               ; 1422                ;
 ; Logic element usage by number of LUT inputs ;                     ;
-;     -- 4 input functions                    ; 618                 ;
-;     -- 3 input functions                    ; 439                 ;
-;     -- <=2 input functions                  ; 312                 ;
+;     -- 4 input functions                    ; 637                 ;
+;     -- 3 input functions                    ; 485                 ;
+;     -- <=2 input functions                  ; 300                 ;
 ;                                             ;                     ;
 ; Logic elements by mode                      ;                     ;
-;     -- normal mode                          ; 935                 ;
-;     -- arithmetic mode                      ; 434                 ;
+;     -- normal mode                          ; 957                 ;
+;     -- arithmetic mode                      ; 465                 ;
 ;                                             ;                     ;
-; Total registers                             ; 367                 ;
-;     -- Dedicated logic registers            ; 367                 ;
+; Total registers                             ; 393                 ;
+;     -- Dedicated logic registers            ; 393                 ;
 ;     -- I/O registers                        ; 0                   ;
 ;                                             ;                     ;
 ; I/O pins                                    ; 89                  ;
 ;                                             ;                     ;
-; Embedded Multiplier 9-bit elements          ; 8                   ;
+; Embedded Multiplier 9-bit elements          ; 10                  ;
 ;                                             ;                     ;
 ; Maximum fan-out node                        ; MAX10_CLK1_50~input ;
-; Maximum fan-out                             ; 367                 ;
-; Total fan-out                               ; 5701                ;
-; Average fan-out                             ; 2.95                ;
+; Maximum fan-out                             ; 393                 ;
+; Total fan-out                               ; 5999                ;
+; Average fan-out                             ; 2.98                ;
 +---------------------------------------------+---------------------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                     ;
-+------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-----------------------------------------------------------------+--------------+--------------+
-; Compilation Hierarchy Node         ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                             ; Entity Name  ; Library Name ;
-+------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-----------------------------------------------------------------+--------------+--------------+
-; |top                               ; 1369 (1)            ; 367 (0)                   ; 0           ; 0          ; 8            ; 8       ; 0         ; 89   ; 0            ; 0          ; |top                                                            ; top          ; work         ;
-;    |adxl345_spi:u_adxl345_spi|     ; 78 (78)             ; 126 (126)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|adxl345_spi:u_adxl345_spi                                  ; adxl345_spi  ; work         ;
-;    |ball_physics:u_ball_physics|   ; 418 (418)           ; 86 (86)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|ball_physics:u_ball_physics                                ; ball_physics ; work         ;
-;    |debounce:u_debounce_key0|      ; 31 (31)             ; 24 (24)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|debounce:u_debounce_key0                                   ; debounce     ; work         ;
-;    |hex_display:u_hex_display|     ; 42 (42)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|hex_display:u_hex_display                                  ; hex_display  ; work         ;
-;    |maze_rom:u_maze_rom_physics|   ; 209 (209)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|maze_rom:u_maze_rom_physics                                ; maze_rom     ; work         ;
-;    |maze_rom:u_maze_rom|           ; 218 (218)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|maze_rom:u_maze_rom                                        ; maze_rom     ; work         ;
-;    |renderer:u_renderer|           ; 177 (177)           ; 20 (20)                   ; 0           ; 0          ; 8            ; 8       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer                                        ; renderer     ; work         ;
-;       |lpm_mult:Mult0|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult0                         ; lpm_mult     ; work         ;
-;          |mult_hds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult0|mult_hds:auto_generated ; mult_hds     ; work         ;
-;       |lpm_mult:Mult1|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult1                         ; lpm_mult     ; work         ;
-;          |mult_hds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult1|mult_hds:auto_generated ; mult_hds     ; work         ;
-;       |lpm_mult:Mult2|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult2                         ; lpm_mult     ; work         ;
-;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult2|mult_lds:auto_generated ; mult_lds     ; work         ;
-;       |lpm_mult:Mult3|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult3                         ; lpm_mult     ; work         ;
-;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult3|mult_lds:auto_generated ; mult_lds     ; work         ;
-;       |lpm_mult:Mult4|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult4                         ; lpm_mult     ; work         ;
-;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult4|mult_lds:auto_generated ; mult_lds     ; work         ;
-;       |lpm_mult:Mult5|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult5                         ; lpm_mult     ; work         ;
-;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult5|mult_lds:auto_generated ; mult_lds     ; work         ;
-;       |lpm_mult:Mult6|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult6                         ; lpm_mult     ; work         ;
-;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult6|mult_lds:auto_generated ; mult_lds     ; work         ;
-;       |lpm_mult:Mult7|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult7                         ; lpm_mult     ; work         ;
-;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult7|mult_lds:auto_generated ; mult_lds     ; work         ;
-;    |tilt_control:u_tilt_control|   ; 148 (148)           ; 90 (90)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|tilt_control:u_tilt_control                                ; tilt_control ; work         ;
-;    |vga_sync:u_vga_sync|           ; 47 (47)             ; 21 (21)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|vga_sync:u_vga_sync                                        ; vga_sync     ; work         ;
-+------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-----------------------------------------------------------------+--------------+--------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                             ;
++------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-------------------------------------------------------------------------+--------------+--------------+
+; Compilation Hierarchy Node         ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                     ; Entity Name  ; Library Name ;
++------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-------------------------------------------------------------------------+--------------+--------------+
+; |top                               ; 1422 (35)           ; 393 (24)                  ; 0           ; 0          ; 10           ; 10      ; 0         ; 89   ; 0            ; 0          ; |top                                                                    ; top          ; work         ;
+;    |adxl345_spi:u_adxl345_spi|     ; 78 (78)             ; 126 (126)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|adxl345_spi:u_adxl345_spi                                          ; adxl345_spi  ; work         ;
+;    |ball_physics:u_ball_physics|   ; 429 (429)           ; 89 (89)                   ; 0           ; 0          ; 2            ; 2       ; 0         ; 0    ; 0            ; 0          ; |top|ball_physics:u_ball_physics                                        ; ball_physics ; work         ;
+;       |lpm_mult:Mult0|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|ball_physics:u_ball_physics|lpm_mult:Mult0                         ; lpm_mult     ; work         ;
+;          |mult_hds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|ball_physics:u_ball_physics|lpm_mult:Mult0|mult_hds:auto_generated ; mult_hds     ; work         ;
+;       |lpm_mult:Mult1|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|ball_physics:u_ball_physics|lpm_mult:Mult1                         ; lpm_mult     ; work         ;
+;          |mult_hds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|ball_physics:u_ball_physics|lpm_mult:Mult1|mult_hds:auto_generated ; mult_hds     ; work         ;
+;    |debounce:u_debounce_key0|      ; 31 (31)             ; 24 (24)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|debounce:u_debounce_key0                                           ; debounce     ; work         ;
+;    |hex_display:u_hex_display|     ; 42 (42)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|hex_display:u_hex_display                                          ; hex_display  ; work         ;
+;    |maze_rom:u_maze_rom_physics|   ; 216 (216)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|maze_rom:u_maze_rom_physics                                        ; maze_rom     ; work         ;
+;    |maze_rom:u_maze_rom|           ; 215 (215)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|maze_rom:u_maze_rom                                                ; maze_rom     ; work         ;
+;    |renderer:u_renderer|           ; 182 (182)           ; 20 (20)                   ; 0           ; 0          ; 8            ; 8       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer                                                ; renderer     ; work         ;
+;       |lpm_mult:Mult0|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult0                                 ; lpm_mult     ; work         ;
+;          |mult_hds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult0|mult_hds:auto_generated         ; mult_hds     ; work         ;
+;       |lpm_mult:Mult1|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult1                                 ; lpm_mult     ; work         ;
+;          |mult_hds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult1|mult_hds:auto_generated         ; mult_hds     ; work         ;
+;       |lpm_mult:Mult2|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult2                                 ; lpm_mult     ; work         ;
+;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult2|mult_lds:auto_generated         ; mult_lds     ; work         ;
+;       |lpm_mult:Mult3|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult3                                 ; lpm_mult     ; work         ;
+;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult3|mult_lds:auto_generated         ; mult_lds     ; work         ;
+;       |lpm_mult:Mult4|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult4                                 ; lpm_mult     ; work         ;
+;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult4|mult_lds:auto_generated         ; mult_lds     ; work         ;
+;       |lpm_mult:Mult5|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult5                                 ; lpm_mult     ; work         ;
+;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult5|mult_lds:auto_generated         ; mult_lds     ; work         ;
+;       |lpm_mult:Mult6|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult6                                 ; lpm_mult     ; work         ;
+;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult6|mult_lds:auto_generated         ; mult_lds     ; work         ;
+;       |lpm_mult:Mult7|             ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult7                                 ; lpm_mult     ; work         ;
+;          |mult_lds:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 1            ; 1       ; 0         ; 0    ; 0            ; 0          ; |top|renderer:u_renderer|lpm_mult:Mult7|mult_lds:auto_generated         ; mult_lds     ; work         ;
+;    |tilt_control:u_tilt_control|   ; 148 (148)           ; 90 (90)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|tilt_control:u_tilt_control                                        ; tilt_control ; work         ;
+;    |vga_sync:u_vga_sync|           ; 46 (46)             ; 20 (20)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top|vga_sync:u_vga_sync                                                ; vga_sync     ; work         ;
++------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-------------------------------------------------------------------------+--------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
@@ -287,11 +293,11 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +---------------------------------------+-------------+
 ; Statistic                             ; Number Used ;
 +---------------------------------------+-------------+
-; Simple Multipliers (9-bit)            ; 8           ;
+; Simple Multipliers (9-bit)            ; 10          ;
 ; Simple Multipliers (18-bit)           ; 0           ;
 ; Embedded Multiplier Blocks            ; --          ;
-; Embedded Multiplier 9-bit elements    ; 8           ;
-; Signed Embedded Multipliers           ; 8           ;
+; Embedded Multiplier 9-bit elements    ; 10          ;
+; Signed Embedded Multipliers           ; 10          ;
 ; Unsigned Embedded Multipliers         ; 0           ;
 ; Mixed Sign Embedded Multipliers       ; 0           ;
 ; Variable Sign Embedded Multipliers    ; 0           ;
@@ -301,20 +307,22 @@ Note: number of Embedded Multiplier Blocks used is only available after a succes
 
 
 Encoding Type:  One-Hot
-+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-; State Machine - |top|ball_physics:u_ball_physics|state                                                                                                 ;
-+-----------------+----------------+-----------------+----------------+----------------+-----------------+----------------+---------------+--------------+
-; Name            ; state.S_MOVE_Y ; state.S_CHECK_Y ; state.S_LOAD_Y ; state.S_MOVE_X ; state.S_CHECK_X ; state.S_LOAD_X ; state.S_ACCEL ; state.S_IDLE ;
-+-----------------+----------------+-----------------+----------------+----------------+-----------------+----------------+---------------+--------------+
-; state.S_IDLE    ; 0              ; 0               ; 0              ; 0              ; 0               ; 0              ; 0             ; 0            ;
-; state.S_ACCEL   ; 0              ; 0               ; 0              ; 0              ; 0               ; 0              ; 1             ; 1            ;
-; state.S_LOAD_X  ; 0              ; 0               ; 0              ; 0              ; 0               ; 1              ; 0             ; 1            ;
-; state.S_CHECK_X ; 0              ; 0               ; 0              ; 0              ; 1               ; 0              ; 0             ; 1            ;
-; state.S_MOVE_X  ; 0              ; 0               ; 0              ; 1              ; 0               ; 0              ; 0             ; 1            ;
-; state.S_LOAD_Y  ; 0              ; 0               ; 1              ; 0              ; 0               ; 0              ; 0             ; 1            ;
-; state.S_CHECK_Y ; 0              ; 1               ; 0              ; 0              ; 0               ; 0              ; 0             ; 1            ;
-; state.S_MOVE_Y  ; 1              ; 0               ; 0              ; 0              ; 0               ; 0              ; 0             ; 1            ;
-+-----------------+----------------+-----------------+----------------+----------------+-----------------+----------------+---------------+--------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |top|ball_physics:u_ball_physics|state                                                                                                                                    ;
++-----------------+-----------------+----------------+----------------+-----------------+----------------+----------------+-----------------+----------------+---------------+--------------+
+; Name            ; state.S_CHECK_C ; state.S_LOAD_C ; state.S_MOVE_Y ; state.S_CHECK_Y ; state.S_LOAD_Y ; state.S_MOVE_X ; state.S_CHECK_X ; state.S_LOAD_X ; state.S_ACCEL ; state.S_IDLE ;
++-----------------+-----------------+----------------+----------------+-----------------+----------------+----------------+-----------------+----------------+---------------+--------------+
+; state.S_IDLE    ; 0               ; 0              ; 0              ; 0               ; 0              ; 0              ; 0               ; 0              ; 0             ; 0            ;
+; state.S_ACCEL   ; 0               ; 0              ; 0              ; 0               ; 0              ; 0              ; 0               ; 0              ; 1             ; 1            ;
+; state.S_LOAD_X  ; 0               ; 0              ; 0              ; 0               ; 0              ; 0              ; 0               ; 1              ; 0             ; 1            ;
+; state.S_CHECK_X ; 0               ; 0              ; 0              ; 0               ; 0              ; 0              ; 1               ; 0              ; 0             ; 1            ;
+; state.S_MOVE_X  ; 0               ; 0              ; 0              ; 0               ; 0              ; 1              ; 0               ; 0              ; 0             ; 1            ;
+; state.S_LOAD_Y  ; 0               ; 0              ; 0              ; 0               ; 1              ; 0              ; 0               ; 0              ; 0             ; 1            ;
+; state.S_CHECK_Y ; 0               ; 0              ; 0              ; 1               ; 0              ; 0              ; 0               ; 0              ; 0             ; 1            ;
+; state.S_MOVE_Y  ; 0               ; 0              ; 1              ; 0               ; 0              ; 0              ; 0               ; 0              ; 0             ; 1            ;
+; state.S_LOAD_C  ; 0               ; 1              ; 0              ; 0               ; 0              ; 0              ; 0               ; 0              ; 0             ; 1            ;
+; state.S_CHECK_C ; 1               ; 0              ; 0              ; 0               ; 0              ; 0              ; 0               ; 0              ; 0             ; 1            ;
++-----------------+-----------------+----------------+----------------+-----------------+----------------+----------------+-----------------+----------------+---------------+--------------+
 
 
 Encoding Type:  One-Hot
@@ -338,13 +346,15 @@ Encoding Type:  One-Hot
 +---------------------------------------------+----------------------------------------+
 ; ball_physics:u_ball_physics|last_level[0,1] ; Stuck at GND due to stuck port data_in ;
 ; ball_physics:u_ball_physics|test_y[9]       ; Lost fanout                            ;
+; vga_sync:u_vga_sync|pixel_en                ; Merged with blink_count[0]             ;
 ; adxl345_spi:u_adxl345_spi|tx_shift[0..24]   ; Stuck at GND due to stuck port data_in ;
 ; ball_physics:u_ball_physics|state~2         ; Lost fanout                            ;
 ; ball_physics:u_ball_physics|state~3         ; Lost fanout                            ;
 ; ball_physics:u_ball_physics|state~4         ; Lost fanout                            ;
+; ball_physics:u_ball_physics|state~5         ; Lost fanout                            ;
 ; adxl345_spi:u_adxl345_spi|state~2           ; Lost fanout                            ;
 ; adxl345_spi:u_adxl345_spi|state~3           ; Lost fanout                            ;
-; Total Number of Removed Registers = 33      ;                                        ;
+; Total Number of Removed Registers = 35      ;                                        ;
 +---------------------------------------------+----------------------------------------+
 
 
@@ -373,12 +383,12 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 367   ;
-; Number of registers using Synchronous Clear  ; 66    ;
-; Number of registers using Synchronous Load   ; 11    ;
+; Total registers                              ; 393   ;
+; Number of registers using Synchronous Clear  ; 67    ;
+; Number of registers using Synchronous Load   ; 35    ;
 ; Number of registers using Asynchronous Clear ; 0     ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 292   ;
+; Number of registers using Clock Enable       ; 290   ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
@@ -405,34 +415,107 @@ Encoding Type:  One-Hot
 +--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                     ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------+
-; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top|debounce:u_debounce_key0|stable_count[15] ;
-; 3:1                ; 14 bits   ; 28 LEs        ; 14 LEs               ; 14 LEs                 ; Yes        ; |top|ball_physics:u_ball_physics|pos_y[6]      ;
-; 3:1                ; 14 bits   ; 28 LEs        ; 14 LEs               ; 14 LEs                 ; Yes        ; |top|ball_physics:u_ball_physics|pos_x[6]      ;
-; 3:1                ; 19 bits   ; 38 LEs        ; 19 LEs               ; 19 LEs                 ; Yes        ; |top|ball_physics:u_ball_physics|test_y[8]     ;
-; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|level_leds[9] ;
-; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|level_leds[0] ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|tilt_y[8]     ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|tilt_x[8]     ;
-; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|level_leds[5] ;
-; 5:1                ; 2 bits    ; 6 LEs         ; 2 LEs                ; 4 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|level_leds[2] ;
-; 5:1                ; 3 bits    ; 9 LEs         ; 3 LEs                ; 6 LEs                  ; Yes        ; |top|adxl345_spi:u_adxl345_spi|bits_left[2]    ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |top|debounce:u_debounce_key0|stable_count[7]  ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |top|ball_physics:u_ball_physics|test_y[8]     ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|level_leds[8] ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|level_leds[1] ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |top|ball_physics:u_ball_physics|test_x[5]     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|tilt_y[4]     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|tilt_x[4]     ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|level_leds[7] ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 2 LEs                ; 4 LEs                  ; Yes        ; |top|tilt_control:u_tilt_control|level_leds[3] ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 3 LEs                ; 6 LEs                  ; Yes        ; |top|adxl345_spi:u_adxl345_spi|bits_left[0]    ;
 ; 5:1                ; 3 bits    ; 9 LEs         ; 3 LEs                ; 6 LEs                  ; Yes        ; |top|adxl345_spi:u_adxl345_spi|bits_left[4]    ;
-; 5:1                ; 29 bits   ; 87 LEs        ; 29 LEs               ; 58 LEs                 ; Yes        ; |top|adxl345_spi:u_adxl345_spi|tx_shift[11]    ;
-; 5:1                ; 9 bits    ; 27 LEs        ; 9 LEs                ; 18 LEs                 ; Yes        ; |top|adxl345_spi:u_adxl345_spi|tx_shift[35]    ;
-; 5:1                ; 2 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |top|renderer:u_renderer|vga_r[1]              ;
-; 6:1                ; 12 bits   ; 48 LEs        ; 24 LEs               ; 24 LEs                 ; Yes        ; |top|ball_physics:u_ball_physics|vel_y[9]      ;
-; 6:1                ; 12 bits   ; 48 LEs        ; 24 LEs               ; 24 LEs                 ; Yes        ; |top|ball_physics:u_ball_physics|vel_x[5]      ;
-; 6:1                ; 3 bits    ; 12 LEs        ; 9 LEs                ; 3 LEs                  ; Yes        ; |top|renderer:u_renderer|vga_r[3]              ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |top|ball_physics:u_ball_physics|pos_y[11]     ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |top|ball_physics:u_ball_physics|pos_x[10]     ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |top|maze_rom:u_maze_rom|Mux28                 ;
-; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |top|maze_rom:u_maze_rom|Mux8                  ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |top|maze_rom:u_maze_rom_physics|Mux16         ;
+; 5:1                ; 29 bits   ; 87 LEs        ; 29 LEs               ; 58 LEs                 ; Yes        ; |top|adxl345_spi:u_adxl345_spi|tx_shift[29]    ;
+; 5:1                ; 9 bits    ; 27 LEs        ; 9 LEs                ; 18 LEs                 ; Yes        ; |top|adxl345_spi:u_adxl345_spi|tx_shift[39]    ;
+; 6:1                ; 14 bits   ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |top|ball_physics:u_ball_physics|pos_x[13]     ;
+; 6:1                ; 14 bits   ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |top|ball_physics:u_ball_physics|pos_y[7]      ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; Yes        ; |top|renderer:u_renderer|vga_r[2]              ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |top|renderer:u_renderer|vga_r[3]              ;
+; 9:1                ; 12 bits   ; 72 LEs        ; 24 LEs               ; 48 LEs                 ; Yes        ; |top|ball_physics:u_ball_physics|vel_x[5]      ;
+; 9:1                ; 12 bits   ; 72 LEs        ; 24 LEs               ; 48 LEs                 ; Yes        ; |top|ball_physics:u_ball_physics|vel_y[7]      ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |top|ball_physics:u_ball_physics|test_y[1]     ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |top|ball_physics:u_ball_physics|test_x[4]     ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 2 LEs                ; 6 LEs                  ; Yes        ; |top|ball_physics:u_ball_physics|pos_x[11]     ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 2 LEs                ; 6 LEs                  ; Yes        ; |top|ball_physics:u_ball_physics|pos_y[10]     ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |top|maze_rom:u_maze_rom|Mux33                 ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |top|maze_rom:u_maze_rom_physics|Mux8          ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |top|maze_rom:u_maze_rom|Mux16                 ;
 ; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top|renderer:u_renderer|Mux3                  ;
 ; 8:1                ; 2 bits    ; 10 LEs        ; 6 LEs                ; 4 LEs                  ; No         ; |top|ball_physics:u_ball_physics|state         ;
 ; 38:1               ; 2 bits    ; 50 LEs        ; 26 LEs               ; 24 LEs                 ; No         ; |top|maze_rom:u_maze_rom|Mux73                 ;
-; 38:1               ; 2 bits    ; 50 LEs        ; 26 LEs               ; 24 LEs                 ; No         ; |top|maze_rom:u_maze_rom_physics|Mux74         ;
+; 38:1               ; 2 bits    ; 50 LEs        ; 26 LEs               ; 24 LEs                 ; No         ; |top|maze_rom:u_maze_rom_physics|Mux73         ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: ball_physics:u_ball_physics|lpm_mult:Mult0 ;
++------------------------------------------------+----------+---------------------------------+
+; Parameter Name                                 ; Value    ; Type                            ;
++------------------------------------------------+----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON       ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF      ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON       ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF      ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 5        ; Untyped                         ;
+; LPM_WIDTHB                                     ; 5        ; Untyped                         ;
+; LPM_WIDTHP                                     ; 10       ; Untyped                         ;
+; LPM_WIDTHR                                     ; 10       ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1        ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED   ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0        ; Untyped                         ;
+; LATENCY                                        ; 0        ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO       ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO       ; Untyped                         ;
+; USE_EAB                                        ; OFF      ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5        ; Untyped                         ;
+; DEVICE_FAMILY                                  ; MAX 10   ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL   ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT      ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO     ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0        ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_hds ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx       ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx       ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF      ; Untyped                         ;
++------------------------------------------------+----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: ball_physics:u_ball_physics|lpm_mult:Mult1 ;
++------------------------------------------------+----------+---------------------------------+
+; Parameter Name                                 ; Value    ; Type                            ;
++------------------------------------------------+----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON       ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF      ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON       ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF      ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 5        ; Untyped                         ;
+; LPM_WIDTHB                                     ; 5        ; Untyped                         ;
+; LPM_WIDTHP                                     ; 10       ; Untyped                         ;
+; LPM_WIDTHR                                     ; 10       ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1        ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED   ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0        ; Untyped                         ;
+; LATENCY                                        ; 0        ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO       ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO       ; Untyped                         ;
+; USE_EAB                                        ; OFF      ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5        ; Untyped                         ;
+; DEVICE_FAMILY                                  ; MAX 10   ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL   ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT      ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO     ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0        ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_hds ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx       ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx       ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF      ; Untyped                         ;
++------------------------------------------------+----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
 +-------------------------------------------------------------------------------------+
@@ -715,101 +798,123 @@ Note: In order to hide this table in the UI and the text report file, please set
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
-+----------------------------------------------------------------------------+
-; lpm_mult Parameter Settings by Entity Instance                             ;
-+---------------------------------------+------------------------------------+
-; Name                                  ; Value                              ;
-+---------------------------------------+------------------------------------+
-; Number of entity instances            ; 8                                  ;
-; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult0 ;
-;     -- LPM_WIDTHA                     ; 5                                  ;
-;     -- LPM_WIDTHB                     ; 5                                  ;
-;     -- LPM_WIDTHP                     ; 10                                 ;
-;     -- LPM_REPRESENTATION             ; SIGNED                             ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
-;     -- USE_EAB                        ; OFF                                ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                               ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                                 ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                                 ;
-; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult1 ;
-;     -- LPM_WIDTHA                     ; 5                                  ;
-;     -- LPM_WIDTHB                     ; 5                                  ;
-;     -- LPM_WIDTHP                     ; 10                                 ;
-;     -- LPM_REPRESENTATION             ; SIGNED                             ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
-;     -- USE_EAB                        ; OFF                                ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                               ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                                 ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                                 ;
-; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult3 ;
-;     -- LPM_WIDTHA                     ; 6                                  ;
-;     -- LPM_WIDTHB                     ; 6                                  ;
-;     -- LPM_WIDTHP                     ; 12                                 ;
-;     -- LPM_REPRESENTATION             ; SIGNED                             ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
-;     -- USE_EAB                        ; OFF                                ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                               ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                                 ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                                 ;
-; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult2 ;
-;     -- LPM_WIDTHA                     ; 6                                  ;
-;     -- LPM_WIDTHB                     ; 6                                  ;
-;     -- LPM_WIDTHP                     ; 12                                 ;
-;     -- LPM_REPRESENTATION             ; SIGNED                             ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
-;     -- USE_EAB                        ; OFF                                ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                               ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                                 ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                                 ;
-; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult5 ;
-;     -- LPM_WIDTHA                     ; 6                                  ;
-;     -- LPM_WIDTHB                     ; 6                                  ;
-;     -- LPM_WIDTHP                     ; 12                                 ;
-;     -- LPM_REPRESENTATION             ; SIGNED                             ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
-;     -- USE_EAB                        ; OFF                                ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                               ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                                 ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                                 ;
-; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult4 ;
-;     -- LPM_WIDTHA                     ; 6                                  ;
-;     -- LPM_WIDTHB                     ; 6                                  ;
-;     -- LPM_WIDTHP                     ; 12                                 ;
-;     -- LPM_REPRESENTATION             ; SIGNED                             ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
-;     -- USE_EAB                        ; OFF                                ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                               ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                                 ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                                 ;
-; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult7 ;
-;     -- LPM_WIDTHA                     ; 6                                  ;
-;     -- LPM_WIDTHB                     ; 6                                  ;
-;     -- LPM_WIDTHP                     ; 12                                 ;
-;     -- LPM_REPRESENTATION             ; SIGNED                             ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
-;     -- USE_EAB                        ; OFF                                ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                               ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                                 ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                                 ;
-; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult6 ;
-;     -- LPM_WIDTHA                     ; 6                                  ;
-;     -- LPM_WIDTHB                     ; 6                                  ;
-;     -- LPM_WIDTHP                     ; 12                                 ;
-;     -- LPM_REPRESENTATION             ; SIGNED                             ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                                 ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                                 ;
-;     -- USE_EAB                        ; OFF                                ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                               ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                                 ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                                 ;
-+---------------------------------------+------------------------------------+
++------------------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                                     ;
++---------------------------------------+--------------------------------------------+
+; Name                                  ; Value                                      ;
++---------------------------------------+--------------------------------------------+
+; Number of entity instances            ; 10                                         ;
+; Entity Instance                       ; ball_physics:u_ball_physics|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 5                                          ;
+;     -- LPM_WIDTHB                     ; 5                                          ;
+;     -- LPM_WIDTHP                     ; 10                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
+; Entity Instance                       ; ball_physics:u_ball_physics|lpm_mult:Mult1 ;
+;     -- LPM_WIDTHA                     ; 5                                          ;
+;     -- LPM_WIDTHB                     ; 5                                          ;
+;     -- LPM_WIDTHP                     ; 10                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
+; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult0         ;
+;     -- LPM_WIDTHA                     ; 5                                          ;
+;     -- LPM_WIDTHB                     ; 5                                          ;
+;     -- LPM_WIDTHP                     ; 10                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
+; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult1         ;
+;     -- LPM_WIDTHA                     ; 5                                          ;
+;     -- LPM_WIDTHB                     ; 5                                          ;
+;     -- LPM_WIDTHP                     ; 10                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
+; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult3         ;
+;     -- LPM_WIDTHA                     ; 6                                          ;
+;     -- LPM_WIDTHB                     ; 6                                          ;
+;     -- LPM_WIDTHP                     ; 12                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
+; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult2         ;
+;     -- LPM_WIDTHA                     ; 6                                          ;
+;     -- LPM_WIDTHB                     ; 6                                          ;
+;     -- LPM_WIDTHP                     ; 12                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
+; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult5         ;
+;     -- LPM_WIDTHA                     ; 6                                          ;
+;     -- LPM_WIDTHB                     ; 6                                          ;
+;     -- LPM_WIDTHP                     ; 12                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
+; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult4         ;
+;     -- LPM_WIDTHA                     ; 6                                          ;
+;     -- LPM_WIDTHB                     ; 6                                          ;
+;     -- LPM_WIDTHP                     ; 12                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
+; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult7         ;
+;     -- LPM_WIDTHA                     ; 6                                          ;
+;     -- LPM_WIDTHB                     ; 6                                          ;
+;     -- LPM_WIDTHP                     ; 12                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
+; Entity Instance                       ; renderer:u_renderer|lpm_mult:Mult6         ;
+;     -- LPM_WIDTHA                     ; 6                                          ;
+;     -- LPM_WIDTHB                     ; 6                                          ;
+;     -- LPM_WIDTHP                     ; 12                                         ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                     ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                         ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                         ;
+;     -- USE_EAB                        ; OFF                                        ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                       ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                         ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                         ;
++---------------------------------------+--------------------------------------------+
 
 
 +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -836,28 +941,28 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
 ; boundary_port         ; 89                          ;
-; cycloneiii_ff         ; 367                         ;
-;     ENA               ; 240                         ;
-;     ENA SCLR          ; 41                          ;
-;     ENA SCLR SLD      ; 3                           ;
+; cycloneiii_ff         ; 393                         ;
+;     ENA               ; 238                         ;
+;     ENA SCLR          ; 17                          ;
+;     ENA SCLR SLD      ; 27                          ;
 ;     ENA SLD           ; 8                           ;
-;     SCLR              ; 22                          ;
-;     plain             ; 53                          ;
-; cycloneiii_lcell_comb ; 1378                        ;
-;     arith             ; 434                         ;
-;         2 data inputs ; 154                         ;
-;         3 data inputs ; 280                         ;
-;     normal            ; 944                         ;
-;         0 data inputs ; 9                           ;
-;         1 data inputs ; 30                          ;
-;         2 data inputs ; 128                         ;
-;         3 data inputs ; 159                         ;
-;         4 data inputs ; 618                         ;
-; cycloneiii_mac_mult   ; 8                           ;
-; cycloneiii_mac_out    ; 8                           ;
+;     SCLR              ; 23                          ;
+;     plain             ; 80                          ;
+; cycloneiii_lcell_comb ; 1431                        ;
+;     arith             ; 465                         ;
+;         2 data inputs ; 175                         ;
+;         3 data inputs ; 290                         ;
+;     normal            ; 966                         ;
+;         0 data inputs ; 10                          ;
+;         1 data inputs ; 31                          ;
+;         2 data inputs ; 93                          ;
+;         3 data inputs ; 195                         ;
+;         4 data inputs ; 637                         ;
+; cycloneiii_mac_mult   ; 10                          ;
+; cycloneiii_mac_out    ; 10                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 17.00                       ;
-; Average LUT depth     ; 7.93                        ;
+; Max LUT depth         ; 19.80                       ;
+; Average LUT depth     ; 8.51                        ;
 +-----------------------+-----------------------------+
 
 
@@ -876,12 +981,12 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Fri Nov 20 16:07:11 2026
+    Info: Processing started: Fri Nov 20 16:14:21 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Proyecto_final_diseno_digital -c Proyecto_final_diseno_digital
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file top.v
-    Info (12023): Found entity 1: top File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 6
+    Info (12023): Found entity 1: top File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 7
 Info (12021): Found 1 design units, including 1 entities, in source file vga_sync.v
     Info (12023): Found entity 1: vga_sync File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/vga_sync.v Line: 5
 Info (12021): Found 1 design units, including 1 entities, in source file renderer.v
@@ -893,47 +998,51 @@ Info (12021): Found 1 design units, including 1 entities, in source file adxl345
 Info (12021): Found 1 design units, including 1 entities, in source file tilt_control.v
     Info (12023): Found entity 1: tilt_control File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/tilt_control.v Line: 6
 Info (12021): Found 1 design units, including 1 entities, in source file ball_physics.v
-    Info (12023): Found entity 1: ball_physics File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 7
+    Info (12023): Found entity 1: ball_physics File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 10
 Info (12021): Found 1 design units, including 1 entities, in source file debounce.v
     Info (12023): Found entity 1: debounce File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/debounce.v Line: 4
 Info (12021): Found 1 design units, including 1 entities, in source file hex_display.v
     Info (12023): Found entity 1: hex_display File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/hex_display.v Line: 4
 Info (12127): Elaborating entity "top" for the top level hierarchy
-Info (12128): Elaborating entity "vga_sync" for hierarchy "vga_sync:u_vga_sync" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 56
-Info (12128): Elaborating entity "maze_rom" for hierarchy "maze_rom:u_maze_rom" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 63
-Info (12128): Elaborating entity "renderer" for hierarchy "renderer:u_renderer" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 82
-Warning (10230): Verilog HDL assignment warning at renderer.v(55): truncated value with size 32 to match size of target (6) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 55
-Warning (10230): Verilog HDL assignment warning at renderer.v(56): truncated value with size 32 to match size of target (6) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 56
+Info (12128): Elaborating entity "vga_sync" for hierarchy "vga_sync:u_vga_sync" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 66
+Info (12128): Elaborating entity "maze_rom" for hierarchy "maze_rom:u_maze_rom" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 73
+Info (12128): Elaborating entity "renderer" for hierarchy "renderer:u_renderer" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 93
 Warning (10230): Verilog HDL assignment warning at renderer.v(57): truncated value with size 32 to match size of target (6) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 57
 Warning (10230): Verilog HDL assignment warning at renderer.v(58): truncated value with size 32 to match size of target (6) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 58
-Info (12128): Elaborating entity "adxl345_spi" for hierarchy "adxl345_spi:u_adxl345_spi" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 94
+Warning (10230): Verilog HDL assignment warning at renderer.v(59): truncated value with size 32 to match size of target (6) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 59
+Warning (10230): Verilog HDL assignment warning at renderer.v(60): truncated value with size 32 to match size of target (6) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 60
+Info (12128): Elaborating entity "adxl345_spi" for hierarchy "adxl345_spi:u_adxl345_spi" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 105
 Info (10264): Verilog HDL Case Statement information at adxl345_spi.v(90): all case item expressions in this case statement are onehot File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/adxl345_spi.v Line: 90
-Info (12128): Elaborating entity "debounce" for hierarchy "debounce:u_debounce_key0" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 101
-Info (12128): Elaborating entity "tilt_control" for hierarchy "tilt_control:u_tilt_control" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 112
+Info (12128): Elaborating entity "debounce" for hierarchy "debounce:u_debounce_key0" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 112
+Info (12128): Elaborating entity "tilt_control" for hierarchy "tilt_control:u_tilt_control" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 123
 Warning (10230): Verilog HDL assignment warning at tilt_control.v(35): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/tilt_control.v Line: 35
 Warning (10230): Verilog HDL assignment warning at tilt_control.v(36): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/tilt_control.v Line: 36
-Info (12128): Elaborating entity "ball_physics" for hierarchy "ball_physics:u_ball_physics" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 133
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(42): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 42
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(62): truncated value with size 32 to match size of target (13) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 62
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(63): truncated value with size 13 to match size of target (12) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 63
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(76): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 76
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(77): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 77
-Info (10264): Verilog HDL Case Statement information at ball_physics.v(92): all case item expressions in this case statement are onehot File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 92
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(107): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 107
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(108): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 108
-Info (10264): Verilog HDL Case Statement information at ball_physics.v(112): all case item expressions in this case statement are onehot File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 112
-Info (12128): Elaborating entity "hex_display" for hierarchy "hex_display:u_hex_display" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 143
-Info (278001): Inferred 8 megafunctions from design logic
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult0" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 47
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult1" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 47
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult3" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 59
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult2" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 59
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult5" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 60
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult4" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 60
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult7" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 61
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult6" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 61
-Info (12130): Elaborated megafunction instantiation "renderer:u_renderer|lpm_mult:Mult0" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 47
-Info (12133): Instantiated megafunction "renderer:u_renderer|lpm_mult:Mult0" with the following parameter: File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 47
+Info (12128): Elaborating entity "ball_physics" for hierarchy "ball_physics:u_ball_physics" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 145
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(48): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 48
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(69): truncated value with size 32 to match size of target (13) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 69
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(70): truncated value with size 13 to match size of target (12) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 70
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(85): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 85
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(87): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 87
+Info (10264): Verilog HDL Case Statement information at ball_physics.v(110): all case item expressions in this case statement are onehot File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 110
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(127): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 127
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(128): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 128
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(178): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 178
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(179): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 179
+Info (10264): Verilog HDL Case Statement information at ball_physics.v(133): all case item expressions in this case statement are onehot File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 133
+Info (12128): Elaborating entity "hex_display" for hierarchy "hex_display:u_hex_display" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 155
+Info (278001): Inferred 10 megafunctions from design logic
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "ball_physics:u_ball_physics|Mult0" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 96
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "ball_physics:u_ball_physics|Mult1" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 96
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult0" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 49
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult1" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 49
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult3" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 61
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult2" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 61
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult5" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 62
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult4" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 62
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult7" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 63
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult6" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 63
+Info (12130): Elaborated megafunction instantiation "ball_physics:u_ball_physics|lpm_mult:Mult0" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 96
+Info (12133): Instantiated megafunction "ball_physics:u_ball_physics|lpm_mult:Mult0" with the following parameter: File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 96
     Info (12134): Parameter "LPM_WIDTHA" = "5"
     Info (12134): Parameter "LPM_WIDTHB" = "5"
     Info (12134): Parameter "LPM_WIDTHP" = "10"
@@ -945,8 +1054,8 @@ Info (12133): Instantiated megafunction "renderer:u_renderer|lpm_mult:Mult0" wit
     Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
 Info (12021): Found 1 design units, including 1 entities, in source file db/mult_hds.tdf
     Info (12023): Found entity 1: mult_hds File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/db/mult_hds.tdf Line: 29
-Info (12130): Elaborated megafunction instantiation "renderer:u_renderer|lpm_mult:Mult3" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 59
-Info (12133): Instantiated megafunction "renderer:u_renderer|lpm_mult:Mult3" with the following parameter: File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 59
+Info (12130): Elaborated megafunction instantiation "renderer:u_renderer|lpm_mult:Mult3" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 61
+Info (12133): Instantiated megafunction "renderer:u_renderer|lpm_mult:Mult3" with the following parameter: File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 61
     Info (12134): Parameter "LPM_WIDTHA" = "6"
     Info (12134): Parameter "LPM_WIDTHB" = "6"
     Info (12134): Parameter "LPM_WIDTHP" = "12"
@@ -960,35 +1069,35 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/mult
     Info (12023): Found entity 1: mult_lds File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/db/mult_lds.tdf Line: 29
 Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "HEX0[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 11
-    Warning (13410): Pin "HEX1[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 12
-    Warning (13410): Pin "HEX2[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 13
-    Warning (13410): Pin "HEX3[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 14
-    Warning (13410): Pin "HEX4[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 15
-    Warning (13410): Pin "HEX5[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 16
+    Warning (13410): Pin "HEX0[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 12
+    Warning (13410): Pin "HEX1[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 13
+    Warning (13410): Pin "HEX2[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 14
+    Warning (13410): Pin "HEX3[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 15
+    Warning (13410): Pin "HEX4[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 16
+    Warning (13410): Pin "HEX5[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 17
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 6 registers lost all their fanouts during netlist optimizations.
+Info (17049): 7 registers lost all their fanouts during netlist optimizations.
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
 Warning (21074): Design contains 9 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 8
-    Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 9
-    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 9
-    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 9
-    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 9
-    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 9
-    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 9
-    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 9
-    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 9
-Info (21057): Implemented 1574 device resources after synthesis - the final resource count might be different
+    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 9
+    Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 10
+Info (21057): Implemented 1633 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 14 input pins
     Info (21059): Implemented 75 output pins
-    Info (21061): Implemented 1477 logic cells
-    Info (21062): Implemented 8 DSP elements
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 32 warnings
+    Info (21061): Implemented 1534 logic cells
+    Info (21062): Implemented 10 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 34 warnings
     Info: Peak virtual memory: 4864 megabytes
-    Info: Processing ended: Fri Nov 20 16:07:26 2026
-    Info: Elapsed time: 00:00:15
-    Info: Total CPU time (on all processors): 00:00:27
+    Info: Processing ended: Fri Nov 20 16:14:37 2026
+    Info: Elapsed time: 00:00:16
+    Info: Total CPU time (on all processors): 00:00:28
 
 

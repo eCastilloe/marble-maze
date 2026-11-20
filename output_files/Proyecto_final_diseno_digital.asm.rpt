@@ -1,5 +1,5 @@
 Assembler report for Proyecto_final_diseno_digital
-Fri Nov 20 16:07:49 2026
+Fri Nov 20 16:14:59 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -38,7 +38,7 @@ on the Quartus Prime software download page.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Fri Nov 20 16:07:49 2026 ;
+; Assembler Status      ; Successful - Fri Nov 20 16:14:59 2026 ;
 ; Revision Name         ; Proyecto_final_diseno_digital         ;
 ; Top-level Entity Name ; top                                   ;
 ; Family                ; MAX 10                                ;
@@ -67,8 +67,8 @@ on the Quartus Prime software download page.
 +----------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
 ; Option         ; Setting                                                                                                                                         ;
 +----------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
-; JTAG usercode  ; 0x0033E601                                                                                                                                      ;
-; Checksum       ; 0x0033E601                                                                                                                                      ;
+; JTAG usercode  ; 0x0034EFDC                                                                                                                                      ;
+; Checksum       ; 0x0034EFDC                                                                                                                                      ;
 +----------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
@@ -78,14 +78,14 @@ on the Quartus Prime software download page.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Fri Nov 20 16:07:45 2026
+    Info: Processing started: Fri Nov 20 16:14:55 2026
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off Proyecto_final_diseno_digital -c Proyecto_final_diseno_digital
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (115031): Writing out detailed assembly data for power analysis
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
     Info: Peak virtual memory: 4830 megabytes
-    Info: Processing ended: Fri Nov 20 16:07:49 2026
+    Info: Processing ended: Fri Nov 20 16:14:59 2026
     Info: Elapsed time: 00:00:04
     Info: Total CPU time (on all processors): 00:00:04
 

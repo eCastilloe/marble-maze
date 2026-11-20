@@ -7,4 +7,6 @@ DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,renderer:u_renderer|lpm_mult:Mult2|mult_
 DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,renderer:u_renderer|lpm_mult:Mult3|mult_lds:auto_generated|mac_out2,
 DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,renderer:u_renderer|lpm_mult:Mult1|mult_hds:auto_generated|mac_out2,
 DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,renderer:u_renderer|lpm_mult:Mult0|mult_hds:auto_generated|mac_out2,
-PORT_SWAPPING,PORT_SWAPPING_FINISHED,renderer:u_renderer|lpm_mult:Mult5|mult_lds:auto_generated|mac_mult1,
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,ball_physics:u_ball_physics|lpm_mult:Mult1|mult_hds:auto_generated|mac_out2,
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,ball_physics:u_ball_physics|lpm_mult:Mult0|mult_hds:auto_generated|mac_out2,
+PORT_SWAPPING,PORT_SWAPPING_FINISHED,ball_physics:u_ball_physics|lpm_mult:Mult0|mult_hds:auto_generated|mac_mult1,

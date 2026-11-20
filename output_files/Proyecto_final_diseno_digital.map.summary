@@ -1,16 +1,16 @@
-Analysis & Synthesis Status : Successful - Fri Nov 20 16:07:26 2026
+Analysis & Synthesis Status : Successful - Fri Nov 20 16:14:37 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : Proyecto_final_diseno_digital
 Top-level Entity Name : top
 Family : MAX 10
-Total logic elements : 1,474
-    Total combinational functions : 1,369
-    Dedicated logic registers : 367
-Total registers : 367
+Total logic elements : 1,527
+    Total combinational functions : 1,422
+    Dedicated logic registers : 393
+Total registers : 393
 Total pins : 89
 Total virtual pins : 0
 Total memory bits : 0
-Embedded Multiplier 9-bit elements : 8
+Embedded Multiplier 9-bit elements : 10
 Total PLLs : 0
 UFM blocks : 0
 ADC blocks : 0
