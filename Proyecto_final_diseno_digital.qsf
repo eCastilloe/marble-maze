@@ -64,6 +64,9 @@ set_global_assignment -name VERILOG_FILE tilt_control.v
 set_global_assignment -name VERILOG_FILE ball_physics.v
 set_global_assignment -name VERILOG_FILE debounce.v
 set_global_assignment -name VERILOG_FILE hex_display.v
+set_global_assignment -name VERILOG_FILE game_control.v
+set_global_assignment -name VERILOG_FILE diamond_rom.v
+set_global_assignment -name VERILOG_FILE diamond_control.v
 set_global_assignment -name SDC_FILE Proyecto_final_diseno_digital.sdc
 
 set_location_assignment PIN_P11 -to MAX10_CLK1_50
