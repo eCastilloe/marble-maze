@@ -1,5 +1,5 @@
 Analysis & Synthesis report for Proyecto_final_diseno_digital
-Fri Nov 20 15:40:41 2026
+Fri Nov 20 16:07:26 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -30,10 +30,11 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
  22. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult7
  23. Parameter Settings for Inferred Entity Instance: renderer:u_renderer|lpm_mult:Mult6
  24. lpm_mult Parameter Settings by Entity Instance
- 25. Port Connectivity Checks: "debounce:u_debounce_key0"
- 26. Post-Synthesis Netlist Statistics for Top Partition
- 27. Elapsed Time Per Partition
- 28. Analysis & Synthesis Messages
+ 25. Port Connectivity Checks: "ball_physics:u_ball_physics"
+ 26. Port Connectivity Checks: "debounce:u_debounce_key0"
+ 27. Post-Synthesis Netlist Statistics for Top Partition
+ 28. Elapsed Time Per Partition
+ 29. Analysis & Synthesis Messages
 
 
 
@@ -60,7 +61,7 @@ on the Quartus Prime software download page.
 +--------------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Fri Nov 20 15:40:41 2026           ;
+; Analysis & Synthesis Status        ; Successful - Fri Nov 20 16:07:26 2026           ;
 ; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                      ; Proyecto_final_diseno_digital                   ;
 ; Top-level Entity Name              ; top                                             ;
@@ -181,7 +182,7 @@ on the Quartus Prime software download page.
 ;     Processor 2            ;   0.1%      ;
 ;     Processor 3            ;   0.1%      ;
 ;     Processor 4            ;   0.1%      ;
-;     Processor 5            ;   0.1%      ;
+;     Processor 5            ;   0.0%      ;
 ;     Processor 6            ;   0.0%      ;
 ;     Processor 7            ;   0.0%      ;
 ;     Processor 8            ;   0.0%      ;
@@ -330,20 +331,21 @@ Encoding Type:  One-Hot
 +---------------+--------------+-------------+---------------+--------------+--------------+
 
 
-+------------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                                 ;
-+-------------------------------------------+----------------------------------------+
-; Register name                             ; Reason for Removal                     ;
-+-------------------------------------------+----------------------------------------+
-; ball_physics:u_ball_physics|test_y[9]     ; Lost fanout                            ;
-; adxl345_spi:u_adxl345_spi|tx_shift[0..24] ; Stuck at GND due to stuck port data_in ;
-; ball_physics:u_ball_physics|state~2       ; Lost fanout                            ;
-; ball_physics:u_ball_physics|state~3       ; Lost fanout                            ;
-; ball_physics:u_ball_physics|state~4       ; Lost fanout                            ;
-; adxl345_spi:u_adxl345_spi|state~2         ; Lost fanout                            ;
-; adxl345_spi:u_adxl345_spi|state~3         ; Lost fanout                            ;
-; Total Number of Removed Registers = 31    ;                                        ;
-+-------------------------------------------+----------------------------------------+
++--------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                   ;
++---------------------------------------------+----------------------------------------+
+; Register name                               ; Reason for Removal                     ;
++---------------------------------------------+----------------------------------------+
+; ball_physics:u_ball_physics|last_level[0,1] ; Stuck at GND due to stuck port data_in ;
+; ball_physics:u_ball_physics|test_y[9]       ; Lost fanout                            ;
+; adxl345_spi:u_adxl345_spi|tx_shift[0..24]   ; Stuck at GND due to stuck port data_in ;
+; ball_physics:u_ball_physics|state~2         ; Lost fanout                            ;
+; ball_physics:u_ball_physics|state~3         ; Lost fanout                            ;
+; ball_physics:u_ball_physics|state~4         ; Lost fanout                            ;
+; adxl345_spi:u_adxl345_spi|state~2           ; Lost fanout                            ;
+; adxl345_spi:u_adxl345_spi|state~3           ; Lost fanout                            ;
+; Total Number of Removed Registers = 33      ;                                        ;
++---------------------------------------------+----------------------------------------+
 
 
 +-----------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -810,6 +812,15 @@ Note: In order to hide this table in the UI and the text report file, please set
 +---------------------------------------+------------------------------------+
 
 
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "ball_physics:u_ball_physics"                                                                                                                 ;
++-------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; Port  ; Type  ; Severity ; Details                                                                                                                                      ;
++-------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; level ; Input ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
++-------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+
+
 +------------------------------------------------------+
 ; Port Connectivity Checks: "debounce:u_debounce_key0" ;
 +---------+--------+----------+------------------------+
@@ -865,7 +876,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Fri Nov 20 15:40:26 2026
+    Info: Processing started: Fri Nov 20 16:07:11 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Proyecto_final_diseno_digital -c Proyecto_final_diseno_digital
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
@@ -902,15 +913,15 @@ Info (12128): Elaborating entity "tilt_control" for hierarchy "tilt_control:u_ti
 Warning (10230): Verilog HDL assignment warning at tilt_control.v(35): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/tilt_control.v Line: 35
 Warning (10230): Verilog HDL assignment warning at tilt_control.v(36): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/tilt_control.v Line: 36
 Info (12128): Elaborating entity "ball_physics" for hierarchy "ball_physics:u_ball_physics" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 133
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(41): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 41
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(55): truncated value with size 32 to match size of target (13) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 55
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(56): truncated value with size 13 to match size of target (12) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 56
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(69): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 69
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(70): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 70
-Info (10264): Verilog HDL Case Statement information at ball_physics.v(85): all case item expressions in this case statement are onehot File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 85
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(100): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 100
-Warning (10230): Verilog HDL assignment warning at ball_physics.v(101): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 101
-Info (10264): Verilog HDL Case Statement information at ball_physics.v(105): all case item expressions in this case statement are onehot File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 105
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(42): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 42
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(62): truncated value with size 32 to match size of target (13) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 62
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(63): truncated value with size 13 to match size of target (12) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 63
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(76): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 76
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(77): truncated value with size 32 to match size of target (10) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 77
+Info (10264): Verilog HDL Case Statement information at ball_physics.v(92): all case item expressions in this case statement are onehot File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 92
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(107): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 107
+Warning (10230): Verilog HDL assignment warning at ball_physics.v(108): truncated value with size 32 to match size of target (16) File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 108
+Info (10264): Verilog HDL Case Statement information at ball_physics.v(112): all case item expressions in this case statement are onehot File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/ball_physics.v Line: 112
 Info (12128): Elaborating entity "hex_display" for hierarchy "hex_display:u_hex_display" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 143
 Info (278001): Inferred 8 megafunctions from design logic
     Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "renderer:u_renderer|Mult0" File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/renderer.v Line: 47
@@ -947,6 +958,7 @@ Info (12133): Instantiated megafunction "renderer:u_renderer|lpm_mult:Mult3" wit
     Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
 Info (12021): Found 1 design units, including 1 entities, in source file db/mult_lds.tdf
     Info (12023): Found entity 1: mult_lds File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/db/mult_lds.tdf Line: 29
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
     Warning (13410): Pin "HEX0[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 11
     Warning (13410): Pin "HEX1[7]" is stuck at VCC File: C:/Users/emman/Documents/Ingenieria_Software_5to_Semestre/Diseno Digital/proyecto_final/top.v Line: 12
@@ -973,9 +985,9 @@ Info (21057): Implemented 1574 device resources after synthesis - the final reso
     Info (21059): Implemented 75 output pins
     Info (21061): Implemented 1477 logic cells
     Info (21062): Implemented 8 DSP elements
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 31 warnings
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 32 warnings
     Info: Peak virtual memory: 4864 megabytes
-    Info: Processing ended: Fri Nov 20 15:40:41 2026
+    Info: Processing ended: Fri Nov 20 16:07:26 2026
     Info: Elapsed time: 00:00:15
     Info: Total CPU time (on all processors): 00:00:27
 

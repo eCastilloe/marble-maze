@@ -8,6 +8,7 @@ module ball_physics (
     input  wire              clk,
     input  wire              frame_tick,
     input  wire              respawn,
+	 input  wire        [1:0] level,
     input  wire signed [9:0] tilt_x,
     input  wire signed [9:0] tilt_y,
     output wire        [4:0] query_tile_x,
@@ -43,6 +44,12 @@ module ball_physics (
         test_x = 10'd0;           test_y = 10'd0;
         corner = 2'd0;            hit = 1'b0;
     end
+	 
+	     // Detecta cambio de mapa: si el nivel es distinto al del ciclo anterior
+    reg [1:0] last_level;
+    initial last_level = 2'd0;
+    always @(posedge clk) last_level <= level;
+    wire level_changed = (level != last_level);
 
     // Fricción (proporcional + 1 para que llegue a 0) y límite de velocidad
     function signed [11:0] apply_friction;
@@ -77,7 +84,7 @@ module ball_physics (
 
     // Registro de estado
     always @(posedge clk)
-        state <= respawn ? S_IDLE : next_state;
+        state <= (respawn || level_changed) ? S_IDLE : next_state;
 
     // Siguiente estado
     always @(*) begin
@@ -96,7 +103,7 @@ module ball_physics (
 
     // Datos: velocidad, pruebas de esquinas y posición
     always @(posedge clk) begin
-        if (respawn) begin
+        if (respawn || level_changed) begin
             pos_x <= SPAWN_X << FRAC;
             pos_y <= SPAWN_Y << FRAC;
             vel_x <= 12'sd0;
