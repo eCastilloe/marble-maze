@@ -5,12 +5,18 @@
 // en la posición candidata, primero en X y luego en Y, una esquina por ciclo.
 // Al final del cuadro se consulta la casilla del centro de la canica:
 //   - HOYO: si el centro queda dentro del círculo del hoyo, la canica reaparece.
-//   - META: la canica se detiene y 'won' queda en 1 hasta el siguiente respawn.
+//           Además 'hole_hit' da un pulso (se pierden los diamantes del nivel).
+//   - META: solo cuenta si goal_open = 1 (ya se juntaron los diamantes). La canica
+//           reaparece en el inicio y 'goal_hit' da un pulso (game_control lo usa
+//           para sumar puntos y cambiar de nivel). Si la meta está cerrada es piso.
+// Con freeze = 1 (se acabó el tiempo) la canica se queda quieta.
 // Subsistema: Sensor y Control
 module ball_physics (
     input  wire              clk,
     input  wire              frame_tick,
     input  wire              respawn,
+    input  wire              freeze,
+    input  wire              goal_open,
     input  wire signed [9:0] tilt_x,
     input  wire signed [9:0] tilt_y,
     output wire        [4:0] query_tile_x,
@@ -18,7 +24,8 @@ module ball_physics (
     input  wire        [1:0] query_tile,
     output wire        [9:0] ball_x,
     output wire        [9:0] ball_y,
-    output reg               won
+    output reg               goal_hit,
+    output reg               hole_hit
 );
     localparam WALL = 2'd1, HOLE = 2'd2, GOAL = 2'd3;  // mismos códigos que maze_rom
     localparam HOLE_R2 = 11 * 11;                      // mismo radio que el hoyo dibujado
@@ -48,7 +55,7 @@ module ball_physics (
         vel_x = 12'sd0;           vel_y = 12'sd0;
         test_x = 10'd0;           test_y = 10'd0;
         corner = 2'd0;            hit = 1'b0;
-        won = 1'b0;
+        goal_hit = 1'b0;          hole_hit = 1'b0;
     end
 
     // Fricción (proporcional + 1 para que llegue a 0) y límite de velocidad
@@ -88,7 +95,7 @@ module ball_physics (
     wire signed [5:0] hole_dy = $signed({1'b0, test_y[4:0]}) - 6'sd16;
     wire        [10:0] hole_d2 = hole_dx * hole_dx + hole_dy * hole_dy;
     wire   in_hole   = (query_tile == HOLE) && (hole_d2 < HOLE_R2);
-    wire   in_goal   = (query_tile == GOAL);
+    wire   in_goal   = (query_tile == GOAL) && goal_open;
 
     assign ball_x = pos_x[15:FRAC];
     assign ball_y = pos_y[15:FRAC];
@@ -101,7 +108,7 @@ module ball_physics (
     always @(*) begin
         next_state = state;
         case (state)
-            S_IDLE:    if (frame_tick && !won) next_state = S_ACCEL;  // en la meta se congela
+            S_IDLE:    if (frame_tick && !freeze) next_state = S_ACCEL;  // sin tiempo se congela
             S_ACCEL:                         next_state = S_LOAD_X;
             S_LOAD_X:                        next_state = S_CHECK_X;
             S_CHECK_X: if (corner == 2'd3)   next_state = S_MOVE_X;
@@ -116,12 +123,13 @@ module ball_physics (
 
     // Datos: velocidad, pruebas de esquinas y posición
     always @(posedge clk) begin
+        goal_hit <= 1'b0;   // pulsos de un solo ciclo (se ponen en 1 en S_CHECK_C)
+        hole_hit <= 1'b0;
         if (respawn) begin
             pos_x <= SPAWN_X << FRAC;
             pos_y <= SPAWN_Y << FRAC;
             vel_x <= 12'sd0;
             vel_y <= 12'sd0;
-            won   <= 1'b0;
         end else begin
             case (state)
                 S_ACCEL: begin
@@ -165,17 +173,15 @@ module ball_physics (
                     test_y <= pos_y[15:FRAC];
                 end
 
-                // Hoyo: reaparece en el inicio. Meta: se detiene y gana.
+                // Hoyo o meta: la canica vuelve al inicio (en la meta además avisa)
                 S_CHECK_C:
-                    if (in_hole) begin
-                        pos_x <= SPAWN_X << FRAC;
-                        pos_y <= SPAWN_Y << FRAC;
-                        vel_x <= 12'sd0;
-                        vel_y <= 12'sd0;
-                    end else if (in_goal) begin
-                        vel_x <= 12'sd0;
-                        vel_y <= 12'sd0;
-                        won   <= 1'b1;
+                    if (in_hole || in_goal) begin
+                        pos_x    <= SPAWN_X << FRAC;
+                        pos_y    <= SPAWN_Y << FRAC;
+                        vel_x    <= 12'sd0;
+                        vel_y    <= 12'sd0;
+                        goal_hit <= in_goal;
+                        hole_hit <= in_hole;
                     end
 
                 default: ;

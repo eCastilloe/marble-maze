@@ -1,8 +1,12 @@
 // top: Top-Level. Solo instancias y cables.
-// Etapa actual: canica con inercia en el laberinto (SW[8:7] elige nivel).
-// Los hoyos regresan la canica al inicio; la meta la detiene (LEDR parpadean).
-// HEX5-4 = DEVID (debe verse E5), HEX3-2 = X, HEX1-0 = Y. LEDR = nivel de burbuja.
-// KEY[0] = tara + regresar la canica al inicio (también sale del estado de meta).
+// Etapa actual: partida de 2:30 min. Cada nivel tiene 3 diamantes; con los 3 se abre la
+// meta, que suma puntos y cambia de nivel. Los hoyos regresan la canica al inicio y
+// borran los diamantes del nivel. Al acabarse el tiempo se congela todo.
+// La última fila de la pantalla es la barra: nivel, diamantes, tiempo y estado de la meta.
+// HEX5-3 = tiempo (M SS), HEX2-0 = score. Con SW[0] arriba los HEX muestran
+// depuración: DEVID (debe verse E5), X y Y del sensor.
+// LEDR = nivel de burbuja (parpadean todos al terminar el tiempo).
+// KEY[0] = tara + regresar la canica al inicio. KEY[1] = nueva partida.
 // Subsistema: Mecánicas e Integración
 module top (
     input  wire       MAX10_CLK1_50,
@@ -43,16 +47,35 @@ module top (
     wire signed [9:0]  tilt_x, tilt_y;
 
     // Botones
-    wire key0_press;
+    wire key0_press, key1_press;
 
-    // Meta alcanzada y parpadeo (~3 Hz) de los LEDR al ganar
-    wire        won;
+    // Partida
+    wire       goal_hit, hole_hit, game_over;
+    wire [1:0] level;
+
+    // Diamantes
+    wire [2:0] collected;
+    wire       all_collected, diamond_here;
+    wire [7:0] seconds_left;
+    wire [9:0] score;
+
+    // Parpadeo (~3 Hz) de los LEDR al terminar el tiempo
     wire [9:0]  bubble_leds;
     reg  [23:0] blink_count;
     initial blink_count = 24'd0;
     always @(posedge MAX10_CLK1_50)
         blink_count <= blink_count + 1'b1;
-    assign LEDR = won ? {10{blink_count[23]}} : bubble_leds;
+    assign LEDR = game_over ? {10{blink_count[23]}} : bubble_leds;
+
+    // Tiempo y score en decimal para los displays
+    wire [3:0] time_min   = seconds_left / 60;
+    wire [5:0] time_sec   = seconds_left % 60;
+    wire [3:0] time_tens  = time_sec / 10;
+    wire [3:0] time_units = time_sec % 10;
+    wire [3:0] score_h    = score / 100;
+    wire [3:0] score_t    = (score / 10) % 10;
+    wire [3:0] score_u    = score % 10;
+    wire [23:0] game_value = {time_min, time_tens, time_units, score_h, score_t, score_u};
 
     vga_sync u_vga_sync (
         .clk        (MAX10_CLK1_50),
@@ -66,7 +89,7 @@ module top (
     );
 
     maze_rom u_maze_rom (
-        .level     (SW[8:7]),
+        .level     (level),
         .tile_x    (pixel_x[9:5]),
         .tile_y    (pixel_y[8:5]),
         .tile_type (tile_type)
@@ -84,8 +107,13 @@ module top (
         .tile_type  (tile_type),
         .ball_x     (ball_x),
         .ball_y     (ball_y),
-        .won        (won),
-        .vga_r     (VGA_R),
+        .game_over  (game_over),
+        .diamond_here (diamond_here),
+        .goal_open  (all_collected),
+        .level      (level),
+        .collected  (collected),
+        .seconds_left (seconds_left),
+        .vga_r      (VGA_R),
         .vga_g      (VGA_G),
         .vga_b      (VGA_B),
         .vga_hs     (VGA_HS),
@@ -111,6 +139,37 @@ module top (
         .press_pulse (key0_press)
     );
 
+    debounce u_debounce_key1 (
+        .clk         (MAX10_CLK1_50),
+        .button_n    (KEY[1]),
+        .pressed     (),
+        .press_pulse (key1_press)
+    );
+
+    game_control u_game_control (
+        .clk          (MAX10_CLK1_50),
+        .restart      (key1_press),
+        .goal_hit     (goal_hit),
+        .level        (level),
+        .seconds_left (seconds_left),
+        .score        (score),
+        .game_over    (game_over)
+    );
+
+    // Diamantes: se borran al empezar partida, al cambiar de nivel o al caer en un hoyo
+    diamond_control u_diamond_control (
+        .clk           (MAX10_CLK1_50),
+        .clear         (key1_press | goal_hit | hole_hit),
+        .level         (level),
+        .ball_x        (ball_x),
+        .ball_y        (ball_y),
+        .pix_tile_x    (pixel_x[9:5]),
+        .pix_tile_y    (pixel_y[8:5]),
+        .collected     (collected),
+        .all_collected (all_collected),
+        .diamond_here  (diamond_here)
+    );
+
     tilt_control u_tilt_control (
         .clk          (MAX10_CLK1_50),
         .tare         (key0_press),
@@ -124,7 +183,7 @@ module top (
 
     // Segunda copia del mapa: la física la consulta sin estorbar al dibujo
     maze_rom u_maze_rom_physics (
-        .level     (SW[8:7]),
+        .level     (level),
         .tile_x    (physics_tile_x),
         .tile_y    (physics_tile_y),
         .tile_type (physics_tile)
@@ -133,7 +192,9 @@ module top (
     ball_physics u_ball_physics (
         .clk          (MAX10_CLK1_50),
         .frame_tick   (frame_tick),
-        .respawn      (key0_press),
+        .respawn      (key0_press | key1_press),
+        .freeze       (game_over),
+        .goal_open    (all_collected),
         .tilt_x       (tilt_x),
         .tilt_y       (tilt_y),
         .query_tile_x (physics_tile_x),
@@ -141,11 +202,12 @@ module top (
         .query_tile   (physics_tile),
         .ball_x       (ball_x),
         .ball_y       (ball_y),
-        .won          (won)
+        .goal_hit     (goal_hit),
+        .hole_hit     (hole_hit)
     );
 
     hex_display u_hex_display (
-        .value ({device_id, tilt_x[9:2], tilt_y[9:2]}),
+        .value (SW[0] ? {device_id, tilt_x[9:2], tilt_y[9:2]} : game_value),
         .hex0  (HEX0),
         .hex1  (HEX1),
         .hex2  (HEX2),
