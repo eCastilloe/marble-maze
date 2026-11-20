@@ -14,6 +14,7 @@ module renderer (
     input  wire [1:0] tile_type,
     input  wire [9:0] ball_x,
     input  wire [9:0] ball_y,
+    input  wire       won,
     output reg  [3:0] vga_r,
     output reg  [3:0] vga_g,
     output reg  [3:0] vga_b,
@@ -37,7 +38,8 @@ module renderer (
     localparam BALL_EDGE_R2 = 6 * 6;
     localparam SHINE_R2     = 2 * 2;
     localparam SHADOW_SHIFT = 3;
-    localparam [11:0] GOAL_ON    = 12'h0E0, GOAL_OFF   = 12'hFFF, GOAL_DARK = 12'h000;
+    localparam [11:0] WIN_FLOOR  = 12'h7C7;
+    localparam [11:0] GOAL_ON   = 12'h0E0, GOAL_OFF   = 12'hFFF, GOAL_DARK = 12'h000;
 
     // Posición dentro de la casilla (0..31) y distancia² al centro
     wire [4:0]        local_x = pixel_x[4:0];
@@ -66,12 +68,14 @@ module renderer (
     always @(posedge clk)
         if (frame_tick) frame_count <= frame_count + 1'b1;
     wire blink = frame_count[5];
+    wire win_flash = won & frame_count[3];   // al ganar, el piso parpadea (~4 Hz)
 
     // Color de la casilla
     reg [11:0] floor_color;
     reg [11:0] color;
     always @(*) begin
-        floor_color = (pixel_x[5] ^ pixel_y[5]) ? FLOOR_A : FLOOR_B;
+        floor_color = win_flash ? WIN_FLOOR :
+                      (pixel_x[5] ^ pixel_y[5]) ? FLOOR_A : FLOOR_B;
         color       = floor_color;
         case (tile_type)
             WALL:

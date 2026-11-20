@@ -1,7 +1,8 @@
 // top: Top-Level. Solo instancias y cables.
 // Etapa actual: canica con inercia en el laberinto (SW[8:7] elige nivel).
+// Los hoyos regresan la canica al inicio; la meta la detiene (LEDR parpadean).
 // HEX5-4 = DEVID (debe verse E5), HEX3-2 = X, HEX1-0 = Y. LEDR = nivel de burbuja.
-// KEY[0] = tara + regresar la canica al inicio.
+// KEY[0] = tara + regresar la canica al inicio (también sale del estado de meta).
 // Subsistema: Mecánicas e Integración
 module top (
     input  wire       MAX10_CLK1_50,
@@ -44,6 +45,15 @@ module top (
     // Botones
     wire key0_press;
 
+    // Meta alcanzada y parpadeo (~3 Hz) de los LEDR al ganar
+    wire        won;
+    wire [9:0]  bubble_leds;
+    reg  [23:0] blink_count;
+    initial blink_count = 24'd0;
+    always @(posedge MAX10_CLK1_50)
+        blink_count <= blink_count + 1'b1;
+    assign LEDR = won ? {10{blink_count[23]}} : bubble_leds;
+
     vga_sync u_vga_sync (
         .clk        (MAX10_CLK1_50),
         .pixel_en   (pixel_en),
@@ -74,7 +84,8 @@ module top (
         .tile_type  (tile_type),
         .ball_x     (ball_x),
         .ball_y     (ball_y),
-        .vga_r      (VGA_R),
+        .won        (won),
+        .vga_r     (VGA_R),
         .vga_g      (VGA_G),
         .vga_b      (VGA_B),
         .vga_hs     (VGA_HS),
@@ -108,7 +119,7 @@ module top (
         .accel_y_raw  (accel_y),
         .tilt_x       (tilt_x),
         .tilt_y       (tilt_y),
-        .level_leds   (LEDR)
+        .level_leds   (bubble_leds)
     );
 
     // Segunda copia del mapa: la física la consulta sin estorbar al dibujo
@@ -129,7 +140,8 @@ module top (
         .query_tile_y (physics_tile_y),
         .query_tile   (physics_tile),
         .ball_x       (ball_x),
-        .ball_y       (ball_y)
+        .ball_y       (ball_y),
+        .won          (won)
     );
 
     hex_display u_hex_display (
