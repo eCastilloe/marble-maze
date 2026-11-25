@@ -8,7 +8,7 @@
 module diamond_control (
     input  wire       clk,
     input  wire       clear,
-    input  wire [1:0] level,
+    input  wire [2:0] level,
     input  wire [9:0] ball_x,
     input  wire [9:0] ball_y,
     input  wire [4:0] pix_tile_x,

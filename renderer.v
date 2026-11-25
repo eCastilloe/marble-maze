@@ -1,7 +1,10 @@
 // renderer: calcula el color de cada píxel según la casilla del laberinto
 // (piso a cuadros, paredes con relieve, hoyos redondos, diamantes, meta gris si está
-// cerrada y parpadeante si está abierta), encima dibuja la sombra y la canica, y al final la
-// barra de información (última fila, y = 448..479): nivel, diamantes, tiempo y meta.
+// cerrada y parpadeante si está abierta), encima dibuja la sombra y la canica.
+// Capas finales:
+//  - Barra de información (última fila, y = 448..479): score, diamantes, tiempo y meta.
+//  - Con game_over: el laberinto se pixela (bloques de 8x8) y se oscurece para simular
+//    un desenfoque, y encima va el cuadro con el resumen de la partida.
 // Registra color + sincronía en el mismo ciclo.
 // Subsistema: Gráficos y VGA
 module renderer (
@@ -19,9 +22,9 @@ module renderer (
     input  wire       game_over,
     input  wire       diamond_here,    // esta casilla tiene un diamante sin recoger
     input  wire       goal_open,       // ya se juntaron los 3 diamantes
-    input  wire [1:0] level,
     input  wire [2:0] collected,
     input  wire [7:0] seconds_left,
+    input  wire       text_on,         // este píxel es parte de una letra (text_layer)
     output reg  [3:0] vga_r,
     output reg  [3:0] vga_g,
     output reg  [3:0] vga_b,
@@ -45,25 +48,30 @@ module renderer (
     localparam BALL_EDGE_R2 = 6 * 6;
     localparam SHINE_R2     = 2 * 2;
     localparam SHADOW_SHIFT = 3;
-    localparam [11:0] OVER_FLOOR = 12'hC44;
     localparam [11:0] GOAL_ON   = 12'h0E0, GOAL_OFF   = 12'hFFF, GOAL_DARK = 12'h000;
     localparam [11:0] GOAL_LOCK_A = 12'h888, GOAL_LOCK_B = 12'h444;   // meta cerrada
     localparam [11:0] DIA_ON = 12'h0DF, DIA_OFF = 12'h345, DIA_SHINE = 12'hBFF;
-    localparam [11:0] HUD_BG = 12'h223, HUD_LINE = 12'h668;
-    localparam [11:0] LEVEL_ON = 12'hFD0, LEVEL_OFF = 12'h444;
+    localparam [11:0] HUD_BG = 12'h223, HUD_LINE = 12'h668, HUD_TEXT = 12'hFD0;
     localparam [11:0] TIME_OK = 12'h0C0, TIME_LOW = 12'hE22, TIME_EMPTY = 12'h333;
-    localparam TIME_LOW_SECS = 30;
+    localparam TIME_LOW_SECS = 20;
+    localparam [11:0] PANEL_BG = 12'h113, PANEL_EDGE = 12'hFD0, TEXT_WHITE = 12'hFFF;
+    localparam [11:0] BUTTON_BG = 12'h052, BUTTON_EDGE = 12'h0E0;
+
+    // Con game_over el laberinto se "pixela": las coordenadas se redondean a múltiplos de 8
+    // y todo lo que se dibuja (piso, paredes, hoyos, canica) sale en bloques grandes.
+    wire [9:0] px = game_over ? {pixel_x[9:3], 3'b000} : pixel_x;
+    wire [9:0] py = game_over ? {pixel_y[9:3], 3'b000} : pixel_y;
 
     // Posición dentro de la casilla (0..31) y distancia² al centro
-    wire [4:0]        local_x = pixel_x[4:0];
-    wire [4:0]        local_y = pixel_y[4:0];
+    wire [4:0]        local_x = px[4:0];
+    wire [4:0]        local_y = py[4:0];
     wire signed [5:0] dx      = $signed({1'b0, local_x}) - 6'sd16;
     wire signed [5:0] dy      = $signed({1'b0, local_y}) - 6'sd16;
     wire [10:0]       dist2   = dx * dx + dy * dy;
 
     // Distancia del píxel al centro de la canica (solo importa si está cerca)
-    wire signed [10:0] ball_dx   = {1'b0, pixel_x} - {1'b0, ball_x};
-    wire signed [10:0] ball_dy   = {1'b0, pixel_y} - {1'b0, ball_y};
+    wire signed [10:0] ball_dx   = {1'b0, px} - {1'b0, ball_x};
+    wire signed [10:0] ball_dy   = {1'b0, py} - {1'b0, ball_y};
     wire               ball_near = (ball_dx > -16) && (ball_dx < 16) && (ball_dy > -16) && (ball_dy < 16);
     wire signed [5:0]  bx = ball_dx[5:0];
     wire signed [5:0]  by = ball_dy[5:0];
@@ -81,35 +89,41 @@ module renderer (
     wire [6:0] dia_dist = adx + ady;
 
     // ---- Barra de información (última fila de casillas) ----
-    wire in_hud   = (pixel_y[8:5] == 4'd14);
-    wire in_row   = (local_y >= 8) && (local_y < 24);     // franja de 16 px donde van los dibujos
+    // Aquí se usan las coordenadas reales (pixel_x, pixel_y): la barra nunca se pixela.
+    wire [4:0] bar_y   = pixel_y[4:0];                      // 0..31 dentro de la barra
+    wire in_hud = (pixel_y[8:5] == 4'd14);
+    wire in_row = (bar_y >= 8) && (bar_y < 24);             // franja de 16 px donde van los dibujos
 
-    // Nivel: 3 cuadritos, se encienden hasta el nivel actual
-    wire in_box0  = in_row && (pixel_x >= 16) && (pixel_x < 32);
-    wire in_box1  = in_row && (pixel_x >= 40) && (pixel_x < 56);
-    wire in_box2  = in_row && (pixel_x >= 64) && (pixel_x < 80);
-
-    // Diamantes: 3 rombos con centro en x = 140, 180 y 220 (y = 16 dentro de la barra)
+    // Diamantes: 3 rombos con centro en x = 190, 230 y 270 (y = 16 dentro de la barra)
     function [10:0] abs11;
         input signed [10:0] v;
         abs11 = v[10] ? -v : v;
     endfunction
-    wire signed [10:0] hud_dy = $signed({6'b0, local_y}) - 11'sd16;
-    wire signed [10:0] hud_dx0 = $signed({1'b0, pixel_x}) - 11'sd140;
-    wire signed [10:0] hud_dx1 = $signed({1'b0, pixel_x}) - 11'sd180;
-    wire signed [10:0] hud_dx2 = $signed({1'b0, pixel_x}) - 11'sd220;
+    wire signed [10:0] hud_dy  = $signed({6'b0, bar_y}) - 11'sd16;
+    wire signed [10:0] hud_dx0 = $signed({1'b0, pixel_x}) - 11'sd190;
+    wire signed [10:0] hud_dx1 = $signed({1'b0, pixel_x}) - 11'sd230;
+    wire signed [10:0] hud_dx2 = $signed({1'b0, pixel_x}) - 11'sd270;
     wire in_dia0 = (abs11(hud_dx0) + abs11(hud_dy)) < 12;
     wire in_dia1 = (abs11(hud_dx1) + abs11(hud_dy)) < 12;
     wire in_dia2 = (abs11(hud_dx2) + abs11(hud_dy)) < 12;
 
-    // Tiempo: barra de 300 px (2 px por segundo) que se va vaciando de derecha a izquierda
-    wire       in_bar   = in_row && (pixel_x >= 280) && (pixel_x < 580);
-    wire [9:0] bar_x    = pixel_x - 10'd280;
-    wire       bar_full = (bar_x < {seconds_left, 1'b0});
+    // Tiempo: barra de 270 px (3 px por segundo, 90 s) que se va vaciando de derecha a izquierda
+    wire [9:0] time_px  = {2'b00, seconds_left, 1'b0} + {2'b00, seconds_left};   // segundos x 3
+    wire       in_bar   = in_row && (pixel_x >= 320) && (pixel_x < 590);
+    wire [9:0] bar_x    = pixel_x - 10'd320;
+    wire       bar_full = (bar_x < time_px);
     wire       time_low = (seconds_left < TIME_LOW_SECS);
 
     // Indicador de meta: gris si está cerrada, parpadea en verde si está abierta
-    wire in_goal_box = in_row && (pixel_x >= 600) && (pixel_x < 624);
+    wire in_goal_box = in_row && (pixel_x >= 604) && (pixel_x < 628);
+
+    // ---- Pantalla final ----
+    // Cuadro del resumen (320x192 px, centrado en el laberinto) y botón de "jugar otra vez"
+    wire in_panel  = game_over && (pixel_x >= 160) && (pixel_x < 480) && (pixel_y >= 128) && (pixel_y < 320);
+    wire panel_edge = (pixel_x < 164) || (pixel_x >= 476) || (pixel_y < 132) || (pixel_y >= 316);
+    wire in_button = (pixel_x >= 168) && (pixel_x < 472) && (pixel_y >= 248) && (pixel_y < 280);
+    wire button_edge = (pixel_x < 171) || (pixel_x >= 469) || (pixel_y < 251) || (pixel_y >= 277);
+    wire in_title  = (pixel_y[9:4] == 6'd9);                // fila del "GAME OVER"
 
     // Contador de cuadros para el parpadeo (~1 Hz)
     reg [5:0] frame_count;
@@ -117,14 +131,12 @@ module renderer (
     always @(posedge clk)
         if (frame_tick) frame_count <= frame_count + 1'b1;
     wire blink = frame_count[5];
-    wire over_flash = game_over & frame_count[3];   // sin tiempo, el piso parpadea en rojo (~4 Hz)
 
-    // Color de la casilla
+    // Color del píxel
     reg [11:0] floor_color;
     reg [11:0] color;
     always @(*) begin
-        floor_color = over_flash ? OVER_FLOOR :
-                      (pixel_x[5] ^ pixel_y[5]) ? FLOOR_A : FLOOR_B;
+        floor_color = (px[5] ^ py[5]) ? FLOOR_A : FLOOR_B;
         color       = floor_color;
         case (tile_type)
             WALL:
@@ -160,18 +172,27 @@ module renderer (
             end
         end
 
-        // Barra de información: va al final para quedar encima de todo
+        // Fin del juego: se oscurece el laberinto (cada color a la mitad)
+        if (game_over)
+            color = {1'b0, color[11:9], 1'b0, color[7:5], 1'b0, color[3:1]};
+
+        // Barra de información: va encima del laberinto
         if (in_hud) begin
             color = HUD_BG;
-            if (local_y < 2)            color = HUD_LINE;
-            if (in_box0)                color = LEVEL_ON;
-            if (in_box1)                color = (level >= 2'd1) ? LEVEL_ON : LEVEL_OFF;
-            if (in_box2)                color = (level >= 2'd2) ? LEVEL_ON : LEVEL_OFF;
+            if (bar_y < 2)              color = HUD_LINE;
             if (in_dia0)                color = collected[0] ? DIA_ON : DIA_OFF;
             if (in_dia1)                color = collected[1] ? DIA_ON : DIA_OFF;
             if (in_dia2)                color = collected[2] ? DIA_ON : DIA_OFF;
             if (in_bar)                 color = bar_full ? (time_low ? TIME_LOW : TIME_OK) : TIME_EMPTY;
             if (in_goal_box)            color = goal_open ? (blink ? GOAL_ON : GOAL_OFF) : GOAL_LOCK_B;
+            if (text_on)                color = HUD_TEXT;       // "SCORE 123"
+        end
+
+        // Resumen final: cuadro, botón y letras
+        if (in_panel) begin
+            color = panel_edge ? PANEL_EDGE : PANEL_BG;
+            if (in_button)              color = button_edge ? BUTTON_EDGE : BUTTON_BG;
+            if (text_on)                color = in_title ? HUD_TEXT : TEXT_WHITE;
         end
     end
 
