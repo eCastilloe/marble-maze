@@ -1,6 +1,8 @@
 // diamond_control: lleva la cuenta de los diamantes recogidos en el nivel.
 //  - Un diamante se recoge cuando el centro de la canica está en su casilla.
-//  - clear (pulso) borra los 3: nueva partida, cambio de nivel o caída en un hoyo.
+//  - clear (pulso) borra los 3: nueva partida, cambio de nivel, hoyo o enemigo.
+//  - shuffle (pulso) elige un acomodo nuevo con 6 bits del LFSR (2 bits por diamante):
+//    se da al empezar la partida y al pasar de nivel. Al chocar el acomodo no cambia.
 //  - all_collected = 1 cuando ya se juntaron los 3 (se abre la meta).
 //  - diamond_here dice si la casilla (pix_tile_x, pix_tile_y) tiene un diamante
 //    sin recoger (lo usa el renderer para dibujarlo).
@@ -8,6 +10,8 @@
 module diamond_control (
     input  wire       clk,
     input  wire       clear,
+    input  wire       shuffle,
+    input  wire [5:0] random,         // bits del LFSR
     input  wire [2:0] level,
     input  wire [9:0] ball_x,
     input  wire [9:0] ball_y,
@@ -17,11 +21,30 @@ module diamond_control (
     output wire       all_collected,
     output wire       diamond_here
 );
+    // Candidata elegida para cada diamante (se guarda hasta el siguiente shuffle)
+    reg [1:0] pick0, pick1, pick2;
+    initial begin
+        pick0 = 2'd0;
+        pick1 = 2'd0;
+        pick2 = 2'd0;
+    end
+
+    always @(posedge clk) begin
+        if (shuffle) begin
+            pick0 <= random[1:0];
+            pick1 <= random[3:2];
+            pick2 <= random[5:4];
+        end
+    end
+
     // Posiciones de los diamantes del nivel actual
     wire [4:0] x0, x1, x2;
     wire [3:0] y0, y1, y2;
     diamond_rom u_diamond_rom (
         .level (level),
+        .pick0 (pick0),
+        .pick1 (pick1),
+        .pick2 (pick2),
         .x0 (x0), .y0 (y0),
         .x1 (x1), .y1 (y1),
         .x2 (x2), .y2 (y2)
