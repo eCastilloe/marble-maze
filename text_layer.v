@@ -51,6 +51,7 @@ module text_layer (
                 6'd3: ch = "O";
                 6'd4: ch = "R";
                 6'd5: ch = "E";
+                // "0" + número da el código ASCII de ese dígito
                 6'd7: ch = "0" + score_h;
                 6'd8: ch = "0" + score_t;
                 6'd9: ch = "0" + score_u;
@@ -58,6 +59,7 @@ module text_layer (
             endcase
         end else if (start_screen) begin
             case (cy)
+                // igual que en maze_rom: la columna dice qué letra del texto toca
                 6'd9:  if (cx >= 14 && cx <= 24)          ch = GAME_NAME[8*(24 - cx) +: 8];
                 6'd13: if (blink && cx >= 15 && cx <= 24) ch = PRESS_KEY[8*(24 - cx) +: 8];
                 6'd15: if (blink && cx >= 14 && cx <= 25) ch = TO_START[8*(25 - cx) +: 8];
@@ -98,6 +100,7 @@ module text_layer (
         .on  (glyph_on)
     );
 
+    // registrado para partir en dos el camino hacia el color
     always @(posedge clk)
         text_on <= glyph_on;
 endmodule

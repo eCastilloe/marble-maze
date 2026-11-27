@@ -84,6 +84,7 @@ module renderer (
     // Posición dentro de la casilla (0..31) y distancia² al centro
     wire [4:0]        local_x = px[4:0];
     wire [4:0]        local_y = py[4:0];
+    // se pega un 0 al frente para poder restar con signo
     wire signed [5:0] dx      = $signed({1'b0, local_x}) - 6'sd16;
     wire signed [5:0] dy      = $signed({1'b0, local_y}) - 6'sd16;
     wire [10:0]       dist2   = dx * dx + dy * dy;
@@ -94,6 +95,7 @@ module renderer (
     wire               ball_near = (ball_dx > -16) && (ball_dx < 16) && (ball_dy > -16) && (ball_dy < 16);
     wire signed [5:0]  bx = ball_dx[5:0];
     wire signed [5:0]  by = ball_dy[5:0];
+    // sombra y brillo son círculos con el centro recorrido
     wire signed [5:0]  sx = bx - SHADOW_SHIFT;
     wire signed [5:0]  sy = by - SHADOW_SHIFT;
     wire signed [5:0]  hx = bx + 3;
@@ -203,6 +205,8 @@ module renderer (
     reg [11:0] floor_color;
     reg [11:0] color;
     always @(*) begin
+        // ojo con el orden: lo que se asigna más abajo tapa lo de arriba
+        // el XOR de un bit de x con uno de y hace los cuadros del piso
         floor_color = (px[5] ^ py[5]) ? FLOOR_A : FLOOR_B;
         color       = floor_color;
         case (tile_type)
@@ -278,6 +282,7 @@ module renderer (
     // Salidas registradas; negro fuera del área visible
     always @(posedge clk) begin
         if (pixel_en) begin
+            // fuera de la zona visible tiene que ir negro
             {vga_r, vga_g, vga_b} <= video_on ? color : 12'h000;
             vga_hs <= hsync;
             vga_vs <= vsync;

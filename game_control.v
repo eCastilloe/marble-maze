@@ -77,6 +77,7 @@ module game_control (
     wire [10:0] new_score = score + level_score;
 
     always @(posedge clk) begin
+        // el orden de los if es la prioridad: primero el botón
         if (button && state == S_START) begin
             state <= S_PLAYING;                 // empieza la partida
         end else if (button) begin
@@ -104,6 +105,7 @@ module game_control (
 
                 // Cada 2 medios segundos pasa 1 s en el reloj
                 half <= ~half;
+                // half va alternando, así que esto pasa cada dos medios segundos
                 if (half)
                     seconds_left <= seconds_left - 1'b1;
             end
@@ -130,6 +132,7 @@ module game_control (
                 else
                     level <= level + 1'b1;
             end else if (crash) begin
+                // aquí solo se llega jugando, en HIT se queda en el if de arriba
                 lives <= lives - 1'b1;
                 state <= S_HIT;
             end

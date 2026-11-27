@@ -32,6 +32,7 @@ module ball_physics (
     localparam WALL = 2'd1, HOLE = 2'd2, GOAL = 2'd3;  // mismos códigos que maze_rom
     localparam HOLE_R2 = 11 * 11;                      // mismo radio que el hoyo dibujado
 
+    // punto fijo: los 6 bits de abajo son la fracción del pixel
     localparam FRAC           = 6;
     localparam BALL_R         = 8;                  // radio en px
     localparam [15:0] SPAWN_X = 48 << FRAC;         // centro de la casilla (1,1),
@@ -84,6 +85,7 @@ module ball_physics (
     wire signed [11:0] new_vel_y = apply_friction(vel_y + accel_y);
 
     // Posición candidata (la velocidad se extiende con signo a 16 bits)
+    // se repite el bit de signo para poder sumar 12 bits con 16
     wire [15:0] cand_x = pos_x + {{4{vel_x[11]}}, vel_x};
     wire [15:0] cand_y = pos_y + {{4{vel_y[11]}}, vel_y};
 
@@ -94,6 +96,7 @@ module ball_physics (
                            corner[0] ? test_x + BALL_R - 1 : test_x - BALL_R;
     wire [9:0] corner_y  = at_center ? test_y :
                            corner[1] ? test_y + BALL_R - 1 : test_y - BALL_R;
+    // los bits de arriba ya son la casilla (es como dividir entre 32)
     assign query_tile_x = corner_x[9:5];
     assign query_tile_y = corner_y[8:5];
     wire   corner_hit   = (query_tile == WALL);
@@ -101,6 +104,7 @@ module ball_physics (
     // Distancia² del centro de la canica al centro de su casilla (para el hoyo)
     wire signed [5:0] hole_dx = $signed({1'b0, test_x[4:0]}) - 6'sd16;
     wire signed [5:0] hole_dy = $signed({1'b0, test_y[4:0]}) - 6'sd16;
+    // se compara al cuadrado para no sacar raíz
     wire        [10:0] hole_d2 = hole_dx * hole_dx + hole_dy * hole_dy;
     wire   in_hole   = (query_tile == HOLE) && (hole_d2 < HOLE_R2);
     wire   in_goal   = (query_tile == GOAL) && goal_open;
@@ -116,7 +120,7 @@ module ball_physics (
     always @(*) begin
         next_state = state;
         case (state)
-            S_IDLE:    if (frame_tick && !freeze) next_state = S_ACCEL;  // sin tiempo se congela
+            S_IDLE:    if (frame_tick && !freeze) next_state = S_ACCEL;  // solo avanza si se está jugando
             S_ACCEL:                         next_state = S_LOAD_X;
             S_LOAD_X:                        next_state = S_CHECK_X;
             S_CHECK_X: if (corner == 2'd3)   next_state = S_MOVE_X;
@@ -162,6 +166,7 @@ module ball_physics (
 
                 // Una esquina por ciclo; basta una en pared para chocar
                 S_CHECK_X, S_CHECK_Y: begin
+                    // hit se va juntando con las 4 esquinas
                     hit    <= hit | corner_hit;
                     corner <= corner + 1'b1;
                 end
@@ -171,6 +176,7 @@ module ball_physics (
                     if (hit) vel_x <= -(vel_x >>> 1);
                     else     pos_x <= cand_x;
 
+                // igual que en X, pero ya con la X actualizada
                 S_MOVE_Y:
                     if (hit) vel_y <= -(vel_y >>> 1);
                     else     pos_y <= cand_y;

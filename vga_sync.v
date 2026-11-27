@@ -28,6 +28,7 @@ module vga_sync (
     // Contadores horizontal y vertical
     always @(posedge clk) begin
         if (pixel_en) begin
+            // al terminar una línea se pasa a la siguiente
             if (pixel_x == H_TOTAL - 1) begin
                 pixel_x <= 10'd0;
                 pixel_y <= (pixel_y == V_TOTAL - 1) ? 10'd0 : pixel_y + 1'b1;
@@ -38,7 +39,9 @@ module vga_sync (
     end
 
     assign video_on   = (pixel_x < H_VISIBLE) && (pixel_y < V_VISIBLE);
+    // la sincronía va en bajo y empieza después del porche delantero
     assign hsync      = ~((pixel_x >= H_VISIBLE + H_FRONT) && (pixel_x < H_VISIBLE + H_FRONT + H_SYNC));
     assign vsync      = ~((pixel_y >= V_VISIBLE + V_FRONT) && (pixel_y < V_VISIBLE + V_FRONT + V_SYNC));
+    // un pulso por cuadro cuando ya no se ve nada: ahí se mueve el juego
     assign frame_tick = pixel_en && (pixel_x == 0) && (pixel_y == V_VISIBLE);
 endmodule

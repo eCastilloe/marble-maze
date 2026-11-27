@@ -32,6 +32,7 @@ module tilt_control (
     function signed [9:0] shape;
         input signed [15:0] value;
         begin
+            // primero se recorta y después se quita lo muy chiquito
             if (value > TILT_MAX)                            shape = TILT_MAX;
             else if (value < -TILT_MAX)                      shape = -TILT_MAX;
             else if (value > -DEAD_ZONE && value < DEAD_ZONE) shape = 10'sd0;
@@ -42,6 +43,7 @@ module tilt_control (
     // Filtro paso bajas en cada muestra nueva
     always @(posedge clk) begin
         if (sample_valid) begin
+            // solo avanza 1/4 de la diferencia, así se suaviza el ruido
             filt_x <= filt_x + ((accel_x_raw - filt_x) >>> FILTER_SHIFT);
             filt_y <= filt_y + ((accel_y_raw - filt_y) >>> FILTER_SHIFT);
         end
@@ -50,6 +52,7 @@ module tilt_control (
     // Tara: la posición actual pasa a ser el cero
     always @(posedge clk) begin
         if (tare) begin
+            // lo que se esté midiendo en este momento queda como cero
             offset_x <= filt_x;
             offset_y <= filt_y;
         end
@@ -57,6 +60,7 @@ module tilt_control (
 
     // Inclinación final
     always @(posedge clk) begin
+        // X se resta al revés que Y para que coincida con la pantalla
         tilt_x <= shape(offset_x - filt_x);
         tilt_y <= shape(filt_y - offset_y);
     end

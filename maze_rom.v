@@ -129,6 +129,7 @@ module maze_rom (
         endcase
 
         // Carácter de la columna (el primer carácter del texto es la columna 0)
+        // cada letra son 8 bits (+: 8); se resta porque la columna 0 es la de la izquierda
         map_char = (tile_x < MAP_W) ? row[8*(MAP_W-1-tile_x) +: 8] : "#";
 
         // Carácter -> tipo de casilla

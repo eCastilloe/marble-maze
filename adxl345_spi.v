@@ -63,6 +63,7 @@ module adxl345_spi (
             STEP_RATE:   begin tx_load = {8'h2C, 8'h0A, 24'd0}; bits_load = 6'd16; end // BW_RATE: 100 Hz
             STEP_POWER:  begin tx_load = {8'h2D, 8'h08, 24'd0}; bits_load = 6'd16; end // POWER_CTL: medición
             STEP_DEVID:  begin tx_load = {8'h80, 32'd0};        bits_load = 6'd16; end // leer DEVID
+            // F2 = leer + varios bytes + empezar en el registro 0x32
             default:     begin tx_load = {8'hF2, 32'd0};        bits_load = 6'd40; end // leer 0x32..0x35
         endcase
     end
@@ -88,6 +89,7 @@ module adxl345_spi (
     always @(posedge clk) begin
         sample_valid <= 1'b0;
         case (state)
+            // al terminar la espera se carga lo que toca mandar y se baja CS
             S_WAIT: begin
                 wait_count <= wait_count + 1'b1;
                 if (next_state == S_START) begin
@@ -101,6 +103,7 @@ module adxl345_spi (
             // Flanco de bajada: se pone el siguiente bit en MOSI
             S_LOW: if (tick) begin
                 spi_sclk <= 1'b0;
+                // sale primero el bit más alto y se recorre para dejar el siguiente
                 spi_mosi <= tx_shift[39];
                 tx_shift <= tx_shift << 1;
             end
@@ -108,6 +111,7 @@ module adxl345_spi (
             // Flanco de subida: se muestrea MISO
             S_HIGH: if (tick) begin
                 spi_sclk  <= 1'b1;
+                // lo que llega del sensor va entrando por la derecha
                 rx_shift  <= {rx_shift[38:0], spi_miso};
                 bits_left <= bits_left - 1'b1;
             end
@@ -121,6 +125,7 @@ module adxl345_spi (
                         step      <= STEP_DATA;
                     end
                     STEP_DATA: begin
+                        // el sensor manda primero el byte bajo, por eso se voltean
                         accel_x      <= {rx_shift[23:16], rx_shift[31:24]};
                         accel_y      <= {rx_shift[7:0],   rx_shift[15:8]};
                         sample_valid <= 1'b1;
