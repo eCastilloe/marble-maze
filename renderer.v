@@ -108,8 +108,12 @@ module renderer (
     wire signed [10:0] e0_dy = {1'b0, py} - {1'b0, enemy0_y};
     wire signed [10:0] e1_dx = {1'b0, px} - {1'b0, enemy1_x};
     wire signed [10:0] e1_dy = {1'b0, py} - {1'b0, enemy1_y};
-    wire in_enemy0 = enemy0_on && (e0_dx >= -16) && (e0_dx < 16) && (e0_dy >= -16) && (e0_dy < 16);
-    wire in_enemy1 = enemy1_on && (e1_dx >= -16) && (e1_dx < 16) && (e1_dy >= -16) && (e1_dy < 16);
+    function in_box32;
+        input signed [10:0] ddx, ddy;
+        in_box32 = (ddx >= -16) && (ddx < 16) && (ddy >= -16) && (ddy < 16);
+    endfunction
+    wire in_enemy0 = enemy0_on && in_box32(e0_dx, e0_dy);
+    wire in_enemy1 = enemy1_on && in_box32(e1_dx, e1_dy);
 
     // Las dos usan la misma imagen, así que basta una ROM: se lee el punto del enemigo
     // que cae en este píxel (si se enciman, gana el enemigo 0).
@@ -144,12 +148,14 @@ module renderer (
         abs11 = v[10] ? -v : v;
     endfunction
     wire signed [10:0] hud_dy  = $signed({6'b0, bar_y}) - 11'sd16;
-    wire signed [10:0] hud_dx0 = $signed({1'b0, pixel_x}) - 11'sd190;
-    wire signed [10:0] hud_dx1 = $signed({1'b0, pixel_x}) - 11'sd230;
-    wire signed [10:0] hud_dx2 = $signed({1'b0, pixel_x}) - 11'sd270;
-    wire in_dia0 = (abs11(hud_dx0) + abs11(hud_dy)) < 12;
-    wire in_dia1 = (abs11(hud_dx1) + abs11(hud_dy)) < 12;
-    wire in_dia2 = (abs11(hud_dx2) + abs11(hud_dy)) < 12;
+    function in_hud_diamond;
+        input [9:0] center_x;
+        reg signed [10:0] d;
+        begin
+            d = $signed({1'b0, pixel_x}) - $signed({1'b0, center_x});
+            in_hud_diamond = (abs11(d) + abs11(hud_dy)) < 12;
+        end
+    endfunction
 
     // Tiempo: barra de 240 px (2 px por segundo, 120 s) que se va vaciando de derecha a izquierda
     wire [9:0] time_px  = {1'b0, seconds_left, 1'b0};                            // segundos x 2
@@ -163,20 +169,20 @@ module renderer (
 
     // Vidas: 3 canicas con centro en x = 556, 572 y 588 (y = 16 dentro de la barra).
     // Se encienden de izquierda a derecha según las vidas que quedan.
-    wire signed [10:0] life_dx0 = $signed({1'b0, pixel_x}) - 11'sd556;
-    wire signed [10:0] life_dx1 = $signed({1'b0, pixel_x}) - 11'sd572;
-    wire signed [10:0] life_dx2 = $signed({1'b0, pixel_x}) - 11'sd588;
-    wire signed [5:0]  life_x0  = life_dx0[5:0];
-    wire signed [5:0]  life_x1  = life_dx1[5:0];
-    wire signed [5:0]  life_x2  = life_dx2[5:0];
-    wire signed [5:0]  life_y   = hud_dy[5:0];
-    wire        [10:0] life_d2_0 = life_x0 * life_x0 + life_y * life_y;
-    wire        [10:0] life_d2_1 = life_x1 * life_x1 + life_y * life_y;
-    wire        [10:0] life_d2_2 = life_x2 * life_x2 + life_y * life_y;
-    wire life_row = (abs11(hud_dy) < 8);
-    wire in_life0 = life_row && (abs11(life_dx0) < 8) && (life_d2_0 < LIFE_R2);
-    wire in_life1 = life_row && (abs11(life_dx1) < 8) && (life_d2_1 < LIFE_R2);
-    wire in_life2 = life_row && (abs11(life_dx2) < 8) && (life_d2_2 < LIFE_R2);
+    wire signed [5:0] life_y   = hud_dy[5:0];
+    wire              life_row = (abs11(hud_dy) < 8);
+    function in_hud_life;
+        input [9:0] center_x;
+        reg signed [10:0] d;
+        reg signed [5:0]  lx;
+        reg        [10:0] d2;
+        begin
+            d  = $signed({1'b0, pixel_x}) - $signed({1'b0, center_x});
+            lx = d[5:0];
+            d2 = lx * lx + life_y * life_y;
+            in_hud_life = life_row && (abs11(d) < 8) && (d2 < LIFE_R2);
+        end
+    endfunction
 
     // ---- Pantallas de inicio y final ----
     // Cuadro de texto (320x192 px, centrado en el laberinto) y botón de "volver al inicio"
@@ -250,14 +256,14 @@ module renderer (
         if (in_hud) begin
             color = HUD_BG;
             if (bar_y < 2)              color = HUD_LINE;
-            if (in_dia0)                color = collected[0] ? DIA_ON : DIA_OFF;
-            if (in_dia1)                color = collected[1] ? DIA_ON : DIA_OFF;
-            if (in_dia2)                color = collected[2] ? DIA_ON : DIA_OFF;
+            if (in_hud_diamond(190))    color = collected[0] ? DIA_ON : DIA_OFF;
+            if (in_hud_diamond(230))    color = collected[1] ? DIA_ON : DIA_OFF;
+            if (in_hud_diamond(270))    color = collected[2] ? DIA_ON : DIA_OFF;
             if (in_bar)                 color = bar_full ? (time_low ? TIME_LOW : TIME_OK) : TIME_EMPTY;
             if (in_goal_box)            color = goal_open ? (blink ? GOAL_ON : GOAL_OFF) : GOAL_LOCK_B;
-            if (in_life0)               color = (lives >= 2'd1) ? LIFE_ON : LIFE_OFF;
-            if (in_life1)               color = (lives >= 2'd2) ? LIFE_ON : LIFE_OFF;
-            if (in_life2)               color = (lives == 2'd3) ? LIFE_ON : LIFE_OFF;
+            if (in_hud_life(556))       color = (lives >= 2'd1) ? LIFE_ON : LIFE_OFF;
+            if (in_hud_life(572))       color = (lives >= 2'd2) ? LIFE_ON : LIFE_OFF;
+            if (in_hud_life(588))       color = (lives == 2'd3) ? LIFE_ON : LIFE_OFF;
             if (text_on)                color = HUD_TEXT;       // "SCORE 123"
         end
 
