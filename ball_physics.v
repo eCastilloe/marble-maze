@@ -9,7 +9,8 @@
 //   - META: solo cuenta si goal_open = 1 (ya se juntaron los diamantes). La canica
 //           reaparece en el inicio y 'goal_hit' da un pulso (game_control lo usa
 //           para sumar puntos y cambiar de nivel). Si la meta está cerrada es piso.
-// Con freeze = 1 (se acabó el tiempo) la canica se queda quieta.
+// Con freeze = 1 (fuera de la partida o en HIT) la canica se queda quieta.
+// Con hard = 1 (SW[1], modo difícil) acelera el doble con la misma inclinación.
 // Subsistema: Sensor y Control
 module ball_physics (
     input  wire              clk,
@@ -17,7 +18,7 @@ module ball_physics (
     input  wire              respawn,
     input  wire              freeze,
     input  wire              goal_open,
-    input  wire        [1:0] level,
+    input  wire              hard,         // modo difícil
     input  wire signed [9:0] tilt_x,
     input  wire signed [9:0] tilt_y,
     output wire        [4:0] query_tile_x,
@@ -33,8 +34,10 @@ module ball_physics (
 
     localparam FRAC           = 6;
     localparam BALL_R         = 8;                  // radio en px
-    localparam SPAWN_X        = 48, SPAWN_Y = 48;   // centro de la casilla (1,1)
+    localparam [15:0] SPAWN_X = 48 << FRAC;         // centro de la casilla (1,1),
+    localparam [15:0] SPAWN_Y = 48 << FRAC;         // ya en punto fijo
     localparam ACCEL_SHIFT    = 4;                  // aceleración = inclinación / 16
+    localparam HARD_SHIFT     = 3;                  // modo difícil: inclinación / 8
     localparam FRICTION_SHIFT = 5;                  // pierde 1/32 de la velocidad por cuadro
     localparam MAX_SPEED      = 384;                // 6 px por cuadro
 
@@ -52,18 +55,12 @@ module ball_physics (
 
     initial begin
         state = S_IDLE;
-        pos_x = SPAWN_X << FRAC;  pos_y = SPAWN_Y << FRAC;
+        pos_x = SPAWN_X;          pos_y = SPAWN_Y;
         vel_x = 12'sd0;           vel_y = 12'sd0;
         test_x = 10'd0;           test_y = 10'd0;
         corner = 2'd0;            hit = 1'b0;
         goal_hit = 1'b0;          hole_hit = 1'b0;
     end
-	 
-	     // Detecta cambio de mapa: si el nivel es distinto al del ciclo anterior
-    reg [1:0] last_level;
-    initial last_level = 2'd0;
-    always @(posedge clk) last_level <= level;
-    wire level_changed = (level != last_level);
 
     // Fricción (proporcional + 1 para que llegue a 0) y límite de velocidad
     function signed [11:0] apply_friction;
@@ -78,9 +75,13 @@ module ball_physics (
         end
     endfunction
 
-    // Nueva velocidad = velocidad + inclinación escalada, con fricción
-    wire signed [11:0] new_vel_x = apply_friction(vel_x + (tilt_x >>> ACCEL_SHIFT));
-    wire signed [11:0] new_vel_y = apply_friction(vel_y + (tilt_y >>> ACCEL_SHIFT));
+    // Aceleración = inclinación escalada (más grande en modo difícil)
+    wire signed [9:0] accel_x = hard ? (tilt_x >>> HARD_SHIFT) : (tilt_x >>> ACCEL_SHIFT);
+    wire signed [9:0] accel_y = hard ? (tilt_y >>> HARD_SHIFT) : (tilt_y >>> ACCEL_SHIFT);
+
+    // Nueva velocidad = velocidad + aceleración, con fricción
+    wire signed [11:0] new_vel_x = apply_friction(vel_x + accel_x);
+    wire signed [11:0] new_vel_y = apply_friction(vel_y + accel_y);
 
     // Posición candidata (la velocidad se extiende con signo a 16 bits)
     wire [15:0] cand_x = pos_x + {{4{vel_x[11]}}, vel_x};
@@ -109,7 +110,7 @@ module ball_physics (
 
     // Registro de estado
     always @(posedge clk)
-        state <= (respawn || level_changed) ? S_IDLE : next_state;
+        state <= respawn ? S_IDLE : next_state;
 
     // Siguiente estado
     always @(*) begin
@@ -132,9 +133,9 @@ module ball_physics (
     always @(posedge clk) begin
         goal_hit <= 1'b0;   // pulsos de un solo ciclo (se ponen en 1 en S_CHECK_C)
         hole_hit <= 1'b0;
-        if (respawn || level_changed) begin
-            pos_x <= SPAWN_X << FRAC;
-            pos_y <= SPAWN_Y << FRAC;
+        if (respawn) begin
+            pos_x <= SPAWN_X;
+            pos_y <= SPAWN_Y;
             vel_x <= 12'sd0;
             vel_y <= 12'sd0;
         end else begin
@@ -183,8 +184,8 @@ module ball_physics (
                 // Hoyo o meta: la canica vuelve al inicio (en la meta además avisa)
                 S_CHECK_C:
                     if (in_hole || in_goal) begin
-                        pos_x    <= SPAWN_X << FRAC;
-                        pos_y    <= SPAWN_Y << FRAC;
+                        pos_x    <= SPAWN_X;
+                        pos_y    <= SPAWN_Y;
                         vel_x    <= 12'sd0;
                         vel_y    <= 12'sd0;
                         goal_hit <= in_goal;

@@ -4,12 +4,12 @@
 module debounce (
     input  wire clk,
     input  wire button_n,
-    output reg  pressed,
     output reg  press_pulse
 );
     localparam STABLE_CYCLES = 1_000_000;  // 20 ms a 50 MHz
 
     reg        sync_0, sync_1;
+    reg        pressed;       // estado limpio del botón (1 = presionado)
     reg [19:0] stable_count;
 
     initial begin

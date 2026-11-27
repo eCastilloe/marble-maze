@@ -69,6 +69,10 @@ set_global_assignment -name VERILOG_FILE diamond_rom.v
 set_global_assignment -name VERILOG_FILE diamond_control.v
 set_global_assignment -name VERILOG_FILE font5x7.v
 set_global_assignment -name VERILOG_FILE text_layer.v
+set_global_assignment -name VERILOG_FILE enemy_rom.v
+set_global_assignment -name VERILOG_FILE enemy.v
+set_global_assignment -name VERILOG_FILE enemy_sprite.v
+set_global_assignment -name VERILOG_FILE lfsr.v
 set_global_assignment -name SDC_FILE Proyecto_final_diseno_digital.sdc
 
 set_location_assignment PIN_P11 -to MAX10_CLK1_50
