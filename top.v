@@ -118,6 +118,7 @@ module top (
     wire [9:0] enemy0_x, enemy0_y, enemy1_x, enemy1_y;
     wire       enemy0_on, enemy1_on, enemy0_hit, enemy1_hit;
     wire       enemy_hit = enemy0_hit | enemy1_hit;
+    wire       crash     = hole_hit | enemy_hit;
 
     vga_sync u_vga_sync (
         .clk        (MAX10_CLK1_50),
@@ -215,7 +216,7 @@ module top (
         .score        (score),
         .levels_done  (levels_done),
         .lives        (lives),
-        .crash        (hole_hit | enemy_hit),
+        .crash        (crash),
         .start_screen (start_screen),
         .playing      (playing),
         .hit_flash    (hit_flash),
@@ -232,7 +233,7 @@ module top (
     // chocar con un enemigo. Se acomodan al azar al empezar la partida y en cada nivel.
     diamond_control u_diamond_control (
         .clk           (MAX10_CLK1_50),
-        .clear         (key0_press | goal_hit | hole_hit | enemy_hit),
+        .clear         (key0_press | goal_hit | crash),
         .shuffle       (key0_press | goal_hit),
         .random        (random[5:0]),
         .level         (level),
