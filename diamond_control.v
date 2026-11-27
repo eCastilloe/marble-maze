@@ -22,29 +22,23 @@ module diamond_control (
     output wire       diamond_here
 );
     // Candidata elegida para cada diamante (se guarda hasta el siguiente shuffle)
-    reg [1:0] pick0, pick1, pick2;
+    reg [5:0] picks;
     initial begin
-        pick0 = 2'd0;
-        pick1 = 2'd0;
-        pick2 = 2'd0;
+        picks     = 6'd0;
+        collected = 3'b000;
     end
 
-    always @(posedge clk) begin
-        if (shuffle) begin
-            pick0 <= random[1:0];
-            pick1 <= random[3:2];
-            pick2 <= random[5:4];
-        end
-    end
+    always @(posedge clk)
+        if (shuffle) picks <= random;
 
     // Posiciones de los diamantes del nivel actual
     wire [4:0] x0, x1, x2;
     wire [3:0] y0, y1, y2;
     diamond_rom u_diamond_rom (
         .level (level),
-        .pick0 (pick0),
-        .pick1 (pick1),
-        .pick2 (pick2),
+        .pick0 (picks[1:0]),
+        .pick1 (picks[3:2]),
+        .pick2 (picks[5:4]),
         .x0 (x0), .y0 (y0),
         .x1 (x1), .y1 (y1),
         .x2 (x2), .y2 (y2)
@@ -53,8 +47,6 @@ module diamond_control (
     // Casilla donde está el centro de la canica
     wire [4:0] ball_tile_x = ball_x[9:5];
     wire [3:0] ball_tile_y = ball_y[8:5];
-
-    initial collected = 3'b000;
 
     always @(posedge clk) begin
         if (clear) begin
